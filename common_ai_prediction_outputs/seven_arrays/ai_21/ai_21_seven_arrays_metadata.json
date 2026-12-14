@@ -1,0 +1,13 @@
+{
+  "model_id": "ai_21",
+  "task": "seven_arrays",
+  "source_path": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+  "source_key": "prediction_waveforms_raw_full",
+  "n_arrays": 7,
+  "prediction_npz": "/projects/genfwiml/meysam/common_ai_prediction_outputs/seven_arrays/ai_21/ai_21_seven_arrays_predictions.npz",
+  "figure": "/projects/genfwiml/meysam/common_ai_prediction_outputs/seven_arrays/ai_21/ai_21_seven_arrays.png",
+  "color_scale": {
+    "vmin": 0.0,
+    "vmax": 1000.0
+  }
+}

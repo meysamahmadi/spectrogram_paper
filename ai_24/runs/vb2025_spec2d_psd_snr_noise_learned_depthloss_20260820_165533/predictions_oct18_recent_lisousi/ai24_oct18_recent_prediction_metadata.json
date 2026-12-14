@@ -1,0 +1,32 @@
+{
+  "run_dir": "/projects/genfwiml/meysam/ai_24/runs/vb2025_spec2d_psd_snr_noise_learned_depthloss_20260820_165533",
+  "train_script": "/projects/genfwiml/meysam/ai_24/train_vb2025_spec2d_psdnoise_learned_depthloss.py",
+  "config_path": "/projects/genfwiml/meysam/ai_24/runs/vb2025_spec2d_psd_snr_noise_learned_depthloss_20260820_165533/config.json",
+  "best_model_path": "/projects/genfwiml/meysam/ai_24/runs/vb2025_spec2d_psd_snr_noise_learned_depthloss_20260820_165533/best_model.pt",
+  "oct_npz": "/projects/genfwiml/meysam/OCT_18_data/real_field_data_numpy/OCT18_7arrays_before_after_stacking_model_independent.npz",
+  "recent_npz": "/projects/genfwiml/meysam/drillfield_noisy_test_2026_08_19/real_field_data_numpy/drillfield_noisy_before_after_stacking_model_independent.npz",
+  "lisousi_key": "lisousi_waveforms_full",
+  "out_dir": "/projects/genfwiml/meysam/ai_24/runs/vb2025_spec2d_psd_snr_noise_learned_depthloss_20260820_165533/predictions_oct18_recent_lisousi",
+  "device": "cuda",
+  "expected_time": 500,
+  "oct_predictions_shape": [
+    42,
+    20,
+    50
+  ],
+  "recent_predictions_shape": [
+    39,
+    20,
+    50
+  ],
+  "oct_table_csv": "/projects/genfwiml/meysam/ai_24/runs/vb2025_spec2d_psd_snr_noise_learned_depthloss_20260820_165533/predictions_oct18_recent_lisousi/csv/oct18_ai24_sample_table.csv",
+  "recent_table_csv": "/projects/genfwiml/meysam/ai_24/runs/vb2025_spec2d_psd_snr_noise_learned_depthloss_20260820_165533/predictions_oct18_recent_lisousi/csv/recent_drillfield_ai24_sample_table.csv",
+  "oct_npz_out": "/projects/genfwiml/meysam/ai_24/runs/vb2025_spec2d_psd_snr_noise_learned_depthloss_20260820_165533/predictions_oct18_recent_lisousi/npz/oct18_ai24_lisousi_predictions.npz",
+  "recent_npz_out": "/projects/genfwiml/meysam/ai_24/runs/vb2025_spec2d_psd_snr_noise_learned_depthloss_20260820_165533/predictions_oct18_recent_lisousi/npz/recent_drillfield_ai24_lisousi_predictions.npz",
+  "combined_npz_out": "/projects/genfwiml/meysam/ai_24/runs/vb2025_spec2d_psd_snr_noise_learned_depthloss_20260820_165533/predictions_oct18_recent_lisousi/ai24_oct18_recent_lisousi_predictions_combined.npz",
+  "vmin": 0.0,
+  "vmax": 1000.0,
+  "cmap": "gist_earth_r",
+  "x_min": 0.0,
+  "x_max": 50.0
+}

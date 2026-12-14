@@ -1,0 +1,65 @@
+{
+  "baseline": {
+    "mae_mps": 100.27083370269871,
+    "rmse_mps": 170.11427850161698,
+    "mape_percent": 26.445145949295096,
+    "bias_mps_pred_minus_true": -11.052370462703896,
+    "median_absolute_error_mps": 50.26289367675781,
+    "r2": 0.7651037488389796,
+    "pearson_r": 0.8754857255766361,
+    "num_samples": 10000
+  },
+  "summary": [
+    {
+      "mode": "time",
+      "repeats": 5,
+      "mae_mps_mean": 361.26524778755504,
+      "mae_mps_std": 1.732939543747581,
+      "mape_percent_mean": 112.2089884304277,
+      "mape_percent_std": 0.7082635037666573,
+      "delta_mae_mps_mean": 260.99441408485626,
+      "delta_mae_mps_std": 1.7329395437475812,
+      "delta_mape_percent_mean": 85.76384248113258,
+      "delta_mape_percent_std": 0.7082635037666573
+    },
+    {
+      "mode": "fft",
+      "repeats": 5,
+      "mae_mps_mean": 123.28852116369883,
+      "mae_mps_std": 0.15640547414861786,
+      "mape_percent_mean": 31.183111509978925,
+      "mape_percent_std": 0.09920673307708701,
+      "delta_mae_mps_mean": 23.017687461000108,
+      "delta_mae_mps_std": 0.15640547414861786,
+      "delta_mape_percent_mean": 4.73796556068383,
+      "delta_mape_percent_std": 0.09920673307708701
+    },
+    {
+      "mode": "both",
+      "repeats": 5,
+      "mae_mps_mean": 371.82257721267473,
+      "mae_mps_std": 1.4943559414249343,
+      "mape_percent_mean": 117.0257047041279,
+      "mape_percent_std": 0.7310923264644672,
+      "delta_mae_mps_mean": 271.55174350997606,
+      "delta_mae_mps_std": 1.4943559414249346,
+      "delta_mape_percent_mean": 90.58055875483282,
+      "delta_mape_percent_std": 0.7310923264644672
+    }
+  ],
+  "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_20/best_model.pt",
+  "run_dir": "/projects/genfwiml/meysam/final_runs/ai_20",
+  "test_dir": "/projects/genfwiml/models_with_waveforms/testing",
+  "preprocess_kwargs": {
+    "dc_correction": true,
+    "cosine_taper_ms": 20.0,
+    "filter_low": 20.0,
+    "filter_high": 50.0,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "fft_size_eq_time": false
+  },
+  "note": "AI-20 was trained with PSD/SNR colored noise, but this permutation test uses clean test data. The VB2025 proposed model has two learned branches: time channel and FFT channel. 'both' permutes both branches together."
+}

@@ -1,0 +1,59 @@
+{
+  "site": "gregg",
+  "source_npz": "/projects/genfwiml/meysam/university_of_arkansas/processed_npz_from_dat/gregg/real_prediction_waveforms_model_independent.npz",
+  "source_key_used": "prediction_waveforms",
+  "load_meta": {
+    "path": "/projects/genfwiml/meysam/university_of_arkansas/processed_npz_from_dat/gregg/real_prediction_waveforms_model_independent.npz",
+    "requested_key": "prediction_waveforms",
+    "available_keys": [
+      "prediction_waveforms",
+      "prediction_waveforms_raw_full",
+      "prediction_waveforms_raw_first500",
+      "raw_waveforms_full",
+      "raw_waveforms_first500",
+      "selected_raw_waveforms_original",
+      "first24_waveforms_raw_full",
+      "first24_waveforms_raw_first500",
+      "second24_waveforms_raw_full",
+      "second24_waveforms_raw_first500",
+      "file_ids",
+      "source_dat_files",
+      "trace_group_labels",
+      "trace_mode",
+      "zero_pad_seconds",
+      "target_full_samples",
+      "prediction_samples",
+      "downsample_method",
+      "dataset_name"
+    ],
+    "source_key": "prediction_waveforms",
+    "source_shape": [
+      5,
+      24,
+      500
+    ],
+    "standardized_shape": [
+      5,
+      24,
+      500
+    ]
+  },
+  "n_total_samples_in_npz": 5,
+  "n_samples_predicted": 5,
+  "waveform_shape_used": [
+    5,
+    24,
+    500
+  ],
+  "prediction_shape": [
+    6,
+    5,
+    20,
+    50
+  ],
+  "combined_prediction_npz": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/gregg/gregg_all6_predictions_all_dat_files.npz",
+  "figure_index_csv": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/gregg/gregg_prediction_figure_index.csv",
+  "figure_directory": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/gregg/figures",
+  "per_sample_npz_directory": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/gregg/per_sample_npz",
+  "note": "One figure and one per-sample NPZ were saved for each DAT-derived waveform sample. No robustness tests and no HVSR overlay."
+}

@@ -1,0 +1,80 @@
+{
+    "description": "Combined drillfield noisy test dataset with before-stacking individual records and after-stacking group records. Includes both raw and Li/Sousi-corrected waveforms.",
+    "base_dir": "/projects/genfwiml/meysam/drillfield_noisy_test_2026_08_19",
+    "data_dir": "/projects/genfwiml/meysam/drillfield_noisy_test_2026_08_19/fwi_drillfield",
+    "groups": {
+        "walking": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+        ],
+        "dragging_box_parallel": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+        ],
+        "dragging_box_perpendicular": [
+            26,
+            27,
+            28,
+            29,
+            30
+        ],
+        "hammer_noise": [
+            31,
+            32,
+            33,
+            34,
+            35
+        ]
+    },
+    "n_total_samples": 39,
+    "raw_waveforms_full_shape": [
+        39,
+        24,
+        1000
+    ],
+    "lisousi_waveforms_full_shape": [
+        39,
+        24,
+        1000
+    ],
+    "raw_waveforms_first500_shape": [
+        39,
+        24,
+        500
+    ],
+    "lisousi_waveforms_first500_shape": [
+        39,
+        24,
+        500
+    ],
+    "shape_convention": "(n_samples, 24 receivers, n_times)",
+    "important_keys": {
+        "raw_waveforms_full": "raw before/after stacking waveforms",
+        "raw_waveforms_first500": "first 500 samples of raw waveforms",
+        "lisousi_waveforms_full": "Li/Sousi-corrected before/after stacking waveforms",
+        "lisousi_waveforms_first500": "first 500 samples of Li/Sousi-corrected waveforms",
+        "stacking_status": "before_stacking or after_stacking for each sample",
+        "group_names": "noise group for each sample"
+    }
+}

@@ -1,0 +1,35 @@
+{
+  "job_dir": "/projects/genfwiml/meysam/final_runs/ai_15",
+  "train_script": "/projects/genfwiml/meysam/ai_15/train_vantassel_2022_arch_preaug_same_data.py",
+  "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_15/best_model.pt",
+  "test_dir": "/projects/genfwiml/models_with_waveforms/testing",
+  "num_test_samples": 10000,
+  "overall_mean_sample_mape_percent": 28.14135711853504,
+  "overall_median_sample_mape_percent": 17.978395462036133,
+  "overall_min_sample_mape_percent": 2.532552480697632,
+  "overall_max_sample_mape_percent": 791.3981323242188,
+  "n_layers_min": 1,
+  "n_layers_max": 8,
+  "input_settings": {
+    "architecture": "Vantassel 2022-style single time-wavefield CNN",
+    "expected_time": 500,
+    "robust_preprocessing": true,
+    "dc_correction": true,
+    "cosine_taper_ms": 20.0,
+    "filter_low": 20.0,
+    "filter_high": 50.0,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "fft_channel_produced_by_pipeline": true,
+    "architecture_uses_time_domain": true,
+    "augmentation_used_during_test": false
+  },
+  "outputs": {
+    "sample_csv": "/projects/genfwiml/meysam/final_runs/ai_15/mape_vs_layers_test/sample_mape_vs_layers.csv",
+    "summary_csv": "/projects/genfwiml/meysam/final_runs/ai_15/mape_vs_layers_test/mape_by_layers_summary.csv",
+    "scatter_png": "/projects/genfwiml/meysam/final_runs/ai_15/mape_vs_layers_test/mape_vs_n_layers_scatter.png",
+    "mean_png": "/projects/genfwiml/meysam/final_runs/ai_15/mape_vs_layers_test/mean_mape_vs_n_layers.png"
+  }
+}

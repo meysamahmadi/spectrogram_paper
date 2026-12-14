@@ -1,0 +1,18 @@
+[
+  {
+    "label": "drillfield_June28_raw",
+    "path": "/projects/genfwiml/meysam/real_field_data_numpy/drillfield_June28_raw.npy",
+    "num_samples": 1,
+    "theta_samples": 101.4148941040039,
+    "prediction_mean_mps": 168.86305236816406,
+    "prediction_std_mps": 86.13196563720703
+  },
+  {
+    "label": "drillfield_June28_lisousi",
+    "path": "/projects/genfwiml/meysam/real_field_data_numpy/drillfield_June28_lisousi.npy",
+    "num_samples": 1,
+    "theta_samples": 101.4148941040039,
+    "prediction_mean_mps": 410.9344482421875,
+    "prediction_std_mps": 111.15111541748047
+  }
+]

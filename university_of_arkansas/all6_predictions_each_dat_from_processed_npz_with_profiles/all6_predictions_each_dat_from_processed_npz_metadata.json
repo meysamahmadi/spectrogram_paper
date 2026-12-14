@@ -1,0 +1,212 @@
+{
+  "script": "run_all6_predictions_each_uark_dat_from_processed_npz_with_profiles.py",
+  "task": "all6_predictions_each_dat_from_processed_npz",
+  "device": "cuda",
+  "processed_root": "/projects/genfwiml/meysam/university_of_arkansas/processed_npz_from_dat",
+  "output_dir": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles",
+  "waveform_key_requested": "prediction_waveforms",
+  "max_samples_per_site": 0,
+  "model_order": [
+    "ai_14",
+    "ai_1",
+    "ai_16",
+    "ai_21",
+    "ai_20",
+    "ai_19"
+  ],
+  "model_titles": {
+    "ai_14": "Vantassel 2022\nw/o preproc. and aug.",
+    "ai_1": "Vantassel 2025\nw/o preproc. and aug.",
+    "ai_16": "Proposed\nw/o preproc. and aug.",
+    "ai_21": "Vantassel 2022\nw/ preproc. and aug.",
+    "ai_20": "Vantassel 2025\nw/ preproc. and aug.",
+    "ai_19": "Proposed\nw/ preproc. and aug."
+  },
+  "checkpoints": {
+    "ai_14": "/projects/genfwiml/meysam/final_runs/ai_14/best_model.pt",
+    "ai_1": "/projects/genfwiml/meysam/final_runs/ai_1/best_model.pt",
+    "ai_16": "/projects/genfwiml/meysam/final_runs/ai_16/best_model.pt",
+    "ai_21": "/projects/genfwiml/meysam/final_runs/ai_21/best_model.pt",
+    "ai_20": "/projects/genfwiml/meysam/final_runs/ai_20/best_model.pt",
+    "ai_19": "/projects/genfwiml/meysam/final_runs/ai_19/best_model.pt"
+  },
+  "sites": {
+    "cerec": {
+      "site": "cerec",
+      "source_npz": "/projects/genfwiml/meysam/university_of_arkansas/processed_npz_from_dat/cerec/real_prediction_waveforms_model_independent.npz",
+      "source_key_used": "prediction_waveforms",
+      "load_meta": {
+        "path": "/projects/genfwiml/meysam/university_of_arkansas/processed_npz_from_dat/cerec/real_prediction_waveforms_model_independent.npz",
+        "requested_key": "prediction_waveforms",
+        "available_keys": [
+          "prediction_waveforms",
+          "prediction_waveforms_raw_full",
+          "prediction_waveforms_raw_first500",
+          "raw_waveforms_full",
+          "raw_waveforms_first500",
+          "selected_raw_waveforms_original",
+          "first24_waveforms_raw_full",
+          "first24_waveforms_raw_first500",
+          "second24_waveforms_raw_full",
+          "second24_waveforms_raw_first500",
+          "file_ids",
+          "source_dat_files",
+          "trace_group_labels",
+          "trace_mode",
+          "zero_pad_seconds",
+          "target_full_samples",
+          "prediction_samples",
+          "downsample_method",
+          "dataset_name"
+        ],
+        "source_key": "prediction_waveforms",
+        "source_shape": [
+          9,
+          24,
+          500
+        ],
+        "standardized_shape": [
+          9,
+          24,
+          500
+        ]
+      },
+      "n_total_samples_in_npz": 9,
+      "n_samples_predicted": 9,
+      "waveform_shape_used": [
+        9,
+        24,
+        500
+      ],
+      "prediction_shape": [
+        6,
+        9,
+        20,
+        50
+      ],
+      "combined_prediction_npz": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/cerec/cerec_all6_predictions_all_dat_files.npz",
+      "figure_index_csv": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/cerec/cerec_prediction_figure_index.csv",
+      "figure_directory": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/cerec/figures",
+      "per_sample_npz_directory": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/cerec/per_sample_npz",
+      "note": "One figure and one per-sample NPZ were saved for each DAT-derived waveform sample. No robustness tests and no HVSR overlay."
+    },
+    "gregg": {
+      "site": "gregg",
+      "source_npz": "/projects/genfwiml/meysam/university_of_arkansas/processed_npz_from_dat/gregg/real_prediction_waveforms_model_independent.npz",
+      "source_key_used": "prediction_waveforms",
+      "load_meta": {
+        "path": "/projects/genfwiml/meysam/university_of_arkansas/processed_npz_from_dat/gregg/real_prediction_waveforms_model_independent.npz",
+        "requested_key": "prediction_waveforms",
+        "available_keys": [
+          "prediction_waveforms",
+          "prediction_waveforms_raw_full",
+          "prediction_waveforms_raw_first500",
+          "raw_waveforms_full",
+          "raw_waveforms_first500",
+          "selected_raw_waveforms_original",
+          "first24_waveforms_raw_full",
+          "first24_waveforms_raw_first500",
+          "second24_waveforms_raw_full",
+          "second24_waveforms_raw_first500",
+          "file_ids",
+          "source_dat_files",
+          "trace_group_labels",
+          "trace_mode",
+          "zero_pad_seconds",
+          "target_full_samples",
+          "prediction_samples",
+          "downsample_method",
+          "dataset_name"
+        ],
+        "source_key": "prediction_waveforms",
+        "source_shape": [
+          5,
+          24,
+          500
+        ],
+        "standardized_shape": [
+          5,
+          24,
+          500
+        ]
+      },
+      "n_total_samples_in_npz": 5,
+      "n_samples_predicted": 5,
+      "waveform_shape_used": [
+        5,
+        24,
+        500
+      ],
+      "prediction_shape": [
+        6,
+        5,
+        20,
+        50
+      ],
+      "combined_prediction_npz": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/gregg/gregg_all6_predictions_all_dat_files.npz",
+      "figure_index_csv": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/gregg/gregg_prediction_figure_index.csv",
+      "figure_directory": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/gregg/figures",
+      "per_sample_npz_directory": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/gregg/per_sample_npz",
+      "note": "One figure and one per-sample NPZ were saved for each DAT-derived waveform sample. No robustness tests and no HVSR overlay."
+    },
+    "osceola": {
+      "site": "osceola",
+      "source_npz": "/projects/genfwiml/meysam/university_of_arkansas/processed_npz_from_dat/osceola/real_prediction_waveforms_model_independent.npz",
+      "source_key_used": "prediction_waveforms",
+      "load_meta": {
+        "path": "/projects/genfwiml/meysam/university_of_arkansas/processed_npz_from_dat/osceola/real_prediction_waveforms_model_independent.npz",
+        "requested_key": "prediction_waveforms",
+        "available_keys": [
+          "prediction_waveforms",
+          "prediction_waveforms_raw_full",
+          "prediction_waveforms_raw_first500",
+          "raw_waveforms_full",
+          "raw_waveforms_first500",
+          "selected_raw_waveforms_original",
+          "first24_waveforms_raw_full",
+          "first24_waveforms_raw_first500",
+          "second24_waveforms_raw_full",
+          "second24_waveforms_raw_first500",
+          "file_ids",
+          "source_dat_files",
+          "trace_group_labels",
+          "trace_mode",
+          "zero_pad_seconds",
+          "target_full_samples",
+          "prediction_samples",
+          "downsample_method",
+          "dataset_name"
+        ],
+        "source_key": "prediction_waveforms",
+        "source_shape": [
+          1,
+          24,
+          500
+        ],
+        "standardized_shape": [
+          1,
+          24,
+          500
+        ]
+      },
+      "n_total_samples_in_npz": 1,
+      "n_samples_predicted": 1,
+      "waveform_shape_used": [
+        1,
+        24,
+        500
+      ],
+      "prediction_shape": [
+        6,
+        1,
+        20,
+        50
+      ],
+      "combined_prediction_npz": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/osceola/osceola_all6_predictions_all_dat_files.npz",
+      "figure_index_csv": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/osceola/osceola_prediction_figure_index.csv",
+      "figure_directory": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/osceola/figures",
+      "per_sample_npz_directory": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/osceola/per_sample_npz",
+      "note": "One figure and one per-sample NPZ were saved for each DAT-derived waveform sample. No robustness tests and no HVSR overlay."
+    }
+  }
+}

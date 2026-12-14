@@ -1,0 +1,49 @@
+{
+  "train_script": "/projects/genfwiml/meysam/ai_21/train_vantassel_2022_arch_preaug_same_data_psd_snr_noise.py",
+  "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_21/best_model.pt",
+  "test_dir": "/projects/genfwiml/models_with_waveforms/testing",
+  "test_files": [
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_006.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_016.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_021.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_026.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_038.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_055.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_064.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_072.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_077.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_092.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_104.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_116.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_128.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_129.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_142.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_144.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_152.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_169.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_174.hdf5",
+    "/projects/genfwiml/models_with_waveforms/testing/samples_500_182.hdf5"
+  ],
+  "output_dir": "/projects/genfwiml/meysam/permutation_tests_vb2022_global_shuffle",
+  "device": "cuda",
+  "n_test_images": 10000,
+  "batch_size": 64,
+  "num_workers": 8,
+  "expected_time": 500,
+  "seed": 7,
+  "repeats": 5,
+  "shuffle_mode": "sample_time_channel",
+  "eps": 1e-12,
+  "preprocess_kwargs": {
+    "dc_correction": true,
+    "cosine_taper_ms": 20.0,
+    "filter_low": 20.0,
+    "filter_high": 50.0,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "fft_size_eq_time": false
+  },
+  "important_note": "The input X is shuffled. The target Vs y is not shuffled because MAPE is computed against true Vs."
+}

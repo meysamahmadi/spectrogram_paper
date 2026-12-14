@@ -1,0 +1,138 @@
+[
+  {
+    "model_id": "ai_14",
+    "row_label": "Vantassel 2022 w/o preproc. and aug.",
+    "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_14/best_model.pt",
+    "script": "/projects/genfwiml/meysam/ai_14/train_vantassel_2022_arch_same_data.py",
+    "preprocess": "noaug_time_abs",
+    "uses_spec": false,
+    "spec_source": "",
+    "x2_shape": [
+      6,
+      2,
+      24,
+      500
+    ],
+    "xspec_shape": null,
+    "prediction_shape": [
+      6,
+      20,
+      50
+    ]
+  },
+  {
+    "model_id": "ai_1",
+    "row_label": "Vantassel 2025 w/o preproc. and aug.",
+    "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_1/best_model.pt",
+    "script": "/projects/genfwiml/meysam/ai_1/train_vantassel_fwi_original_match.py",
+    "preprocess": "noaug_time_abs",
+    "uses_spec": false,
+    "spec_source": "",
+    "x2_shape": [
+      6,
+      2,
+      24,
+      500
+    ],
+    "xspec_shape": null,
+    "prediction_shape": [
+      6,
+      20,
+      50
+    ]
+  },
+  {
+    "model_id": "ai_16",
+    "row_label": "Proposed w/o preproc. and aug.",
+    "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_16/best_model.pt",
+    "script": "/projects/genfwiml/meysam/ai_16/train_vantassel_spectrogram_2dcnn_no_preproc_noaug.py",
+    "preprocess": "noaug_time_abs",
+    "uses_spec": true,
+    "spec_source": "raw_norm",
+    "x2_shape": [
+      6,
+      2,
+      24,
+      500
+    ],
+    "xspec_shape": [
+      6,
+      24,
+      19,
+      12
+    ],
+    "prediction_shape": [
+      6,
+      20,
+      50
+    ]
+  },
+  {
+    "model_id": "ai_21",
+    "row_label": "Vantassel 2022 w/ preproc. and aug.",
+    "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_21/best_model.pt",
+    "script": "/projects/genfwiml/meysam/ai_21/train_vantassel_2022_arch_preaug_same_data_psd_snr_noise.py",
+    "preprocess": "robust_time_abs",
+    "uses_spec": false,
+    "spec_source": "",
+    "x2_shape": [
+      6,
+      2,
+      24,
+      500
+    ],
+    "xspec_shape": null,
+    "prediction_shape": [
+      6,
+      20,
+      50
+    ]
+  },
+  {
+    "model_id": "ai_20",
+    "row_label": "Vantassel 2025 w/ preproc. and aug.",
+    "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_20/best_model.pt",
+    "script": "/projects/genfwiml/meysam/ai_20/train_vantassel_paper24_preaug_psd_snr_noise.py",
+    "preprocess": "robust_time_abs",
+    "uses_spec": false,
+    "spec_source": "",
+    "x2_shape": [
+      6,
+      2,
+      24,
+      500
+    ],
+    "xspec_shape": null,
+    "prediction_shape": [
+      6,
+      20,
+      50
+    ]
+  },
+  {
+    "model_id": "ai_19",
+    "row_label": "Proposed w/ preproc. and aug.",
+    "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_19/best_model.pt",
+    "script": "/projects/genfwiml/meysam/ai_19/train_vantassel_spectrogram_2dcnn_noaux_psd_snr_noise.py",
+    "preprocess": "robust_time_abs",
+    "uses_spec": true,
+    "spec_source": "preband",
+    "x2_shape": [
+      6,
+      2,
+      24,
+      500
+    ],
+    "xspec_shape": [
+      6,
+      24,
+      19,
+      12
+    ],
+    "prediction_shape": [
+      6,
+      20,
+      50
+    ]
+  }
+]

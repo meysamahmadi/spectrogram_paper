@@ -1,0 +1,207 @@
+{
+  "script": "run_all6_simple_predictions_uark.py",
+  "task": "simple_predictions_only",
+  "note": "Three datasets; each figure has six model predictions. No tests/experiments and no HVSR.",
+  "device": "cuda",
+  "output_dir": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions",
+  "model_order": [
+    "ai_14",
+    "ai_1",
+    "ai_16",
+    "ai_21",
+    "ai_20",
+    "ai_19"
+  ],
+  "model_titles": {
+    "ai_14": "Vantassel 2022\nw/o preproc. and aug.",
+    "ai_1": "Vantassel 2025\nw/o preproc. and aug.",
+    "ai_16": "Proposed\nw/o preproc. and aug.",
+    "ai_21": "Vantassel 2022\nw/ preproc. and aug.",
+    "ai_20": "Vantassel 2025\nw/ preproc. and aug.",
+    "ai_19": "Proposed\nw/ preproc. and aug."
+  },
+  "checkpoints": {
+    "ai_14": "/projects/genfwiml/meysam/final_runs/ai_14/best_model.pt",
+    "ai_1": "/projects/genfwiml/meysam/final_runs/ai_1/best_model.pt",
+    "ai_16": "/projects/genfwiml/meysam/final_runs/ai_16/best_model.pt",
+    "ai_21": "/projects/genfwiml/meysam/final_runs/ai_21/best_model.pt",
+    "ai_20": "/projects/genfwiml/meysam/final_runs/ai_20/best_model.pt",
+    "ai_19": "/projects/genfwiml/meysam/final_runs/ai_19/best_model.pt"
+  },
+  "waveform_key_requested": "",
+  "sample_index": 0,
+  "recursive_search": true,
+  "sites": {
+    "cerec": {
+      "site_name": "cerec",
+      "site_name_safe": "cerec",
+      "site_dir": "/projects/genfwiml/meysam/university_of_arkansas/cerec",
+      "source_file": "/projects/genfwiml/meysam/university_of_arkansas/cerec/real_prediction_waveforms_model_independent.npz",
+      "source_key_used": "prediction_waveforms_raw_full",
+      "sample_index": 0,
+      "input_waveform_shape_loaded": [
+        1,
+        24,
+        500
+      ],
+      "selected_waveform_shape": [
+        1,
+        24,
+        500
+      ],
+      "data_meta": {
+        "path": "/projects/genfwiml/meysam/university_of_arkansas/cerec/real_prediction_waveforms_model_independent.npz",
+        "requested_key": "",
+        "available_keys": [
+          "prediction_waveforms_raw_full",
+          "prediction_waveforms_raw_first500",
+          "prediction_profiles",
+          "prediction_headings",
+          "zero_pad_seconds"
+        ],
+        "source_key": "prediction_waveforms_raw_full",
+        "source_shape": [
+          1,
+          24,
+          1000
+        ],
+        "standardized_shape": [
+          1,
+          24,
+          500
+        ]
+      },
+      "prediction_npz": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/cerec/cerec_all6_simple_predictions.npz",
+      "figure_png": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/cerec/cerec_all6_simple_predictions.png",
+      "figure_pdf": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/cerec/cerec_all6_simple_predictions.pdf",
+      "model_order": [
+        "ai_14",
+        "ai_1",
+        "ai_16",
+        "ai_21",
+        "ai_20",
+        "ai_19"
+      ],
+      "prediction_shape": [
+        6,
+        20,
+        50
+      ],
+      "note": "Simple prediction only. No robustness transforms, no five-shot/stacked experiment, no HVSR overlay."
+    },
+    "gregg": {
+      "site_name": "gregg",
+      "site_name_safe": "gregg",
+      "site_dir": "/projects/genfwiml/meysam/university_of_arkansas/gregg",
+      "source_file": "/projects/genfwiml/meysam/university_of_arkansas/gregg/real_prediction_waveforms_model_independent.npz",
+      "source_key_used": "prediction_waveforms_raw_full",
+      "sample_index": 0,
+      "input_waveform_shape_loaded": [
+        1,
+        24,
+        500
+      ],
+      "selected_waveform_shape": [
+        1,
+        24,
+        500
+      ],
+      "data_meta": {
+        "path": "/projects/genfwiml/meysam/university_of_arkansas/gregg/real_prediction_waveforms_model_independent.npz",
+        "requested_key": "",
+        "available_keys": [
+          "prediction_waveforms_raw_full",
+          "prediction_waveforms_raw_first500",
+          "prediction_profiles",
+          "prediction_headings",
+          "zero_pad_seconds"
+        ],
+        "source_key": "prediction_waveforms_raw_full",
+        "source_shape": [
+          1,
+          24,
+          1000
+        ],
+        "standardized_shape": [
+          1,
+          24,
+          500
+        ]
+      },
+      "prediction_npz": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/gregg/gregg_all6_simple_predictions.npz",
+      "figure_png": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/gregg/gregg_all6_simple_predictions.png",
+      "figure_pdf": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/gregg/gregg_all6_simple_predictions.pdf",
+      "model_order": [
+        "ai_14",
+        "ai_1",
+        "ai_16",
+        "ai_21",
+        "ai_20",
+        "ai_19"
+      ],
+      "prediction_shape": [
+        6,
+        20,
+        50
+      ],
+      "note": "Simple prediction only. No robustness transforms, no five-shot/stacked experiment, no HVSR overlay."
+    },
+    "osceola": {
+      "site_name": "osceola",
+      "site_name_safe": "osceola",
+      "site_dir": "/projects/genfwiml/meysam/university_of_arkansas/osceola",
+      "source_file": "/projects/genfwiml/meysam/university_of_arkansas/osceola/real_prediction_waveforms_model_independent.npz",
+      "source_key_used": "prediction_waveforms_raw_full",
+      "sample_index": 0,
+      "input_waveform_shape_loaded": [
+        1,
+        24,
+        500
+      ],
+      "selected_waveform_shape": [
+        1,
+        24,
+        500
+      ],
+      "data_meta": {
+        "path": "/projects/genfwiml/meysam/university_of_arkansas/osceola/real_prediction_waveforms_model_independent.npz",
+        "requested_key": "",
+        "available_keys": [
+          "prediction_waveforms_raw_full",
+          "prediction_waveforms_raw_first500",
+          "prediction_profiles",
+          "prediction_headings",
+          "zero_pad_seconds"
+        ],
+        "source_key": "prediction_waveforms_raw_full",
+        "source_shape": [
+          1,
+          24,
+          1000
+        ],
+        "standardized_shape": [
+          1,
+          24,
+          500
+        ]
+      },
+      "prediction_npz": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/osceola/osceola_all6_simple_predictions.npz",
+      "figure_png": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/osceola/osceola_all6_simple_predictions.png",
+      "figure_pdf": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/osceola/osceola_all6_simple_predictions.pdf",
+      "model_order": [
+        "ai_14",
+        "ai_1",
+        "ai_16",
+        "ai_21",
+        "ai_20",
+        "ai_19"
+      ],
+      "prediction_shape": [
+        6,
+        20,
+        50
+      ],
+      "note": "Simple prediction only. No robustness transforms, no five-shot/stacked experiment, no HVSR overlay."
+    }
+  }
+}

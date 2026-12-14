@@ -1,0 +1,93 @@
+{
+  "task": "robustness_oct_array4",
+  "output_npz": "/projects/genfwiml/meysam/common_ai_prediction_outputs_ai28/robustness/oct_array4_all_models/all6_robustness_oct_array4_predictions.npz",
+  "output_csv": "/projects/genfwiml/meysam/common_ai_prediction_outputs_ai28/robustness/oct_array4_all_models/all6_robustness_oct_array4_mapd.csv",
+  "oct_npz": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+  "oct_key_used": "prediction_waveforms_raw_full",
+  "oct_sample_index_used_for_array4": 3,
+  "data_meta": {
+    "path": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+    "requested_key": "",
+    "available_keys": [
+      "prediction_waveforms_raw_full",
+      "prediction_waveforms_raw_first500",
+      "prediction_profiles",
+      "prediction_headings",
+      "zero_pad_seconds"
+    ],
+    "source_key": "prediction_waveforms_raw_full",
+    "source_shape": [
+      7,
+      24,
+      1000
+    ],
+    "standardized_shape": [
+      7,
+      24,
+      500
+    ]
+  },
+  "hvsr_meta": {
+    "path": "/projects/genfwiml/meysam/array_4_depth_profile.csv",
+    "loaded": true,
+    "x_shift_applied_m": 5.0,
+    "x_col": "Distance_Along_Array_m",
+    "depth_col": "mHVSR_Depth_m",
+    "n_points": 50
+  },
+  "model_order": [
+    "ai_14",
+    "ai_1",
+    "ai_16",
+    "ai_21",
+    "ai_20",
+    "ai_28"
+  ],
+  "model_titles": {
+    "ai_14": "Vantassel 2022\nw/o preproc. and aug.",
+    "ai_1": "Vantassel 2025\nw/o preproc. and aug.",
+    "ai_16": "Proposed\nw/o preproc. and aug.",
+    "ai_21": "Vantassel 2022\nw/ preproc. and aug.",
+    "ai_20": "Vantassel 2025\nw/ preproc. and aug.",
+    "ai_28": "Proposed (log Vs)\nw/ preproc. and aug."
+  },
+  "tests": [
+    {
+      "label": "Horizontal Flip",
+      "safe": "horizontal_flip",
+      "kind": "horizontal_flip",
+      "padding_ms": 0
+    },
+    {
+      "label": "Negate Waveforms",
+      "safe": "negate",
+      "kind": "negate",
+      "padding_ms": 0
+    },
+    {
+      "label": "Time-Domain Padding 0 ms",
+      "safe": "padding_0ms",
+      "kind": "padding",
+      "padding_ms": 0
+    },
+    {
+      "label": "Time-Domain Padding 15 ms",
+      "safe": "padding_15ms",
+      "kind": "padding",
+      "padding_ms": 15
+    },
+    {
+      "label": "Time-Domain Padding 30 ms",
+      "safe": "padding_30ms",
+      "kind": "padding",
+      "padding_ms": 30
+    }
+  ],
+  "prediction_shape": [
+    6,
+    5,
+    20,
+    50
+  ],
+  "note": "Robustness input is OCT Array 4, not drillfield_June28 raw/lisousi."
+}

@@ -1,0 +1,39 @@
+{
+    "description": "Before-stacking and after-stacking waveforms for walking. Before stacking means each .dat file was processed separately. After stacking means all .dat files in the group were passed together to load_model.get_raw_lisousi().",
+    "array_id": "drillfield_noisy_test_2026_08_19",
+    "group_name": "walking",
+    "file_ids": [
+        "1.dat",
+        "2.dat",
+        "3.dat",
+        "4.dat",
+        "5.dat",
+        "6.dat",
+        "7.dat",
+        "8.dat",
+        "9.dat",
+        "10.dat"
+    ],
+    "n_before_stacking_samples": 10,
+    "n_after_stacking_samples": 1,
+    "raw_before_stacking_shape": [
+        10,
+        24,
+        1000
+    ],
+    "lisousi_before_stacking_shape": [
+        10,
+        24,
+        1000
+    ],
+    "raw_after_stacking_shape": [
+        24,
+        1000
+    ],
+    "lisousi_after_stacking_shape": [
+        24,
+        1000
+    ],
+    "shape_before_stacking": "(n_files, 24 receivers, n_times)",
+    "shape_after_stacking": "(24 receivers, n_times)"
+}

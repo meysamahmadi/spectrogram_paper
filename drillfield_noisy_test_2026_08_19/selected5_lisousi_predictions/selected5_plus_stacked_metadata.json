@@ -1,0 +1,57 @@
+{
+  "task": "selected_five_plus_stack_predictions",
+  "input_npz": "/projects/genfwiml/meysam/drillfield_noisy_test_2026_08_19/real_field_data_numpy/drillfield_noisy_before_after_stacking_model_independent.npz",
+  "lisousi_key": "lisousi_waveforms_full",
+  "groups": {
+    "Clean data": [
+      5,
+      12,
+      20,
+      21,
+      28
+    ],
+    "Walking": [
+      3,
+      4,
+      6,
+      7,
+      8
+    ],
+    "Dragging box parallel": [
+      13,
+      17,
+      18,
+      19,
+      25
+    ],
+    "Hammer noise": [
+      30,
+      32,
+      33,
+      34,
+      35
+    ]
+  },
+  "models": [
+    "ai_14",
+    "ai_1",
+    "ai_16",
+    "ai_21",
+    "ai_20",
+    "ai_19"
+  ],
+  "stacking": "arithmetic mean of five selected Li/Sousi-corrected records",
+  "prediction_shape": [
+    6,
+    4,
+    6,
+    20,
+    50
+  ],
+  "source_waveform_shape": [
+    4,
+    6,
+    24,
+    500
+  ]
+}

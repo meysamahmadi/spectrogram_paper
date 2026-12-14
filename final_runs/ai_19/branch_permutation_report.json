@@ -1,0 +1,209 @@
+{
+  "baseline": {
+    "mae_mps": 89.49369416906157,
+    "rmse_mps": 156.6756256344946,
+    "mape_percent": 22.212671330454413,
+    "bias_mps_pred_minus_true": -11.553245987237839,
+    "median_absolute_error_mps": 43.671478271484375,
+    "r2": 0.8007504148781035,
+    "pearson_r": 0.8959119785459352,
+    "loss_mae_mps": 89.49369857177734,
+    "num_samples": 10000
+  },
+  "summary": [
+    {
+      "branch": "time",
+      "baseline_mape_percent": 22.212671330454413,
+      "mean_permuted_mape_percent": 35.81254621590015,
+      "mean_delta_mape_points": 13.599874885445738,
+      "mean_relative_mape_increase_percent": 61.2257512080494,
+      "baseline_mae_mps": 89.49369416906157,
+      "mean_delta_mae_mps": 71.99809853815164
+    },
+    {
+      "branch": "fft",
+      "baseline_mape_percent": 22.212671330454413,
+      "mean_permuted_mape_percent": 23.757596530545,
+      "mean_delta_mape_points": 1.5449252000905909,
+      "mean_relative_mape_increase_percent": 6.95515265636889,
+      "baseline_mae_mps": 89.49369416906157,
+      "mean_delta_mae_mps": 10.44759357091326
+    },
+    {
+      "branch": "spectrogram",
+      "baseline_mape_percent": 22.212671330454413,
+      "mean_permuted_mape_percent": 84.86684782962288,
+      "mean_delta_mape_points": 62.65417649916846,
+      "mean_relative_mape_increase_percent": 282.0650230090391,
+      "baseline_mae_mps": 89.49369416906157,
+      "mean_delta_mae_mps": 199.17944761403845
+    }
+  ],
+  "repeats": [
+    {
+      "branch": "time",
+      "repeat": 1,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 35.793119994932184,
+      "delta_mape_points": 13.580448664477771,
+      "relative_mape_increase_percent": 61.13829562614769,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 161.75400430265074,
+      "delta_mae_mps": 72.26031013358917
+    },
+    {
+      "branch": "time",
+      "repeat": 2,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 35.889525357369756,
+      "delta_mape_points": 13.676854026915343,
+      "relative_mape_increase_percent": 61.572306290616474,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 161.18144077185383,
+      "delta_mae_mps": 71.68774660279226
+    },
+    {
+      "branch": "time",
+      "repeat": 3,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 35.640717564549114,
+      "delta_mape_points": 13.428046234094701,
+      "relative_mape_increase_percent": 60.45218980791537,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 160.55167490242619,
+      "delta_mae_mps": 71.05798073336462
+    },
+    {
+      "branch": "time",
+      "repeat": 4,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 35.640088104643795,
+      "delta_mape_points": 13.427416774189382,
+      "relative_mape_increase_percent": 60.449356020407535,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 161.5842394685041,
+      "delta_mae_mps": 72.09054529944254
+    },
+    {
+      "branch": "time",
+      "repeat": 5,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 36.0992800580059,
+      "delta_mape_points": 13.88660872755149,
+      "relative_mape_increase_percent": 62.51660829516,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 162.38760409063116,
+      "delta_mae_mps": 72.89390992156959
+    },
+    {
+      "branch": "fft",
+      "repeat": 1,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 23.788694989095227,
+      "delta_mape_points": 1.576023658640814,
+      "relative_mape_increase_percent": 7.095155891853611,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 99.8639997604642,
+      "delta_mae_mps": 10.370305591402627
+    },
+    {
+      "branch": "fft",
+      "repeat": 2,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 23.796556050594134,
+      "delta_mape_points": 1.5838847201397215,
+      "relative_mape_increase_percent": 7.130545878865797,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 100.1250707828023,
+      "delta_mae_mps": 10.631376613740727
+    },
+    {
+      "branch": "fft",
+      "repeat": 3,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 23.715677959246335,
+      "delta_mape_points": 1.5030066287919226,
+      "relative_mape_increase_percent": 6.7664379778187405,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 99.92252096786557,
+      "delta_mae_mps": 10.428826798803996
+    },
+    {
+      "branch": "fft",
+      "repeat": 4,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 23.719804563319943,
+      "delta_mape_points": 1.507133232865531,
+      "relative_mape_increase_percent": 6.785015680663289,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 99.9003148249284,
+      "delta_mae_mps": 10.406620655866831
+    },
+    {
+      "branch": "fft",
+      "repeat": 5,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 23.767249090469377,
+      "delta_mape_points": 1.5545777600149648,
+      "relative_mape_increase_percent": 6.998607852643009,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 99.89453236381368,
+      "delta_mae_mps": 10.400838194752112
+    },
+    {
+      "branch": "spectrogram",
+      "repeat": 1,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 83.81330694876206,
+      "delta_mape_points": 61.60063561830765,
+      "relative_mape_increase_percent": 277.3220505624231,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 285.7796040902525,
+      "delta_mae_mps": 196.28590992119095
+    },
+    {
+      "branch": "spectrogram",
+      "repeat": 2,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 85.2712750125248,
+      "delta_mape_points": 63.058603682070384,
+      "relative_mape_increase_percent": 283.88572785306854,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 290.42216329933837,
+      "delta_mae_mps": 200.9284691302768
+    },
+    {
+      "branch": "spectrogram",
+      "repeat": 3,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 85.60886707432631,
+      "delta_mape_points": 63.3961957438719,
+      "relative_mape_increase_percent": 285.4055453337273,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 290.8016246445156,
+      "delta_mae_mps": 201.30793047545401
+    },
+    {
+      "branch": "spectrogram",
+      "repeat": 4,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 84.17270507564847,
+      "delta_mape_points": 61.96003374519405,
+      "relative_mape_increase_percent": 278.94003752823954,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 286.5907426081661,
+      "delta_mae_mps": 197.09704843910455
+    },
+    {
+      "branch": "spectrogram",
+      "repeat": 5,
+      "baseline_mape_percent": 22.212671330454413,
+      "permuted_mape_percent": 85.46808503685274,
+      "delta_mape_points": 63.25541370639833,
+      "relative_mape_increase_percent": 284.7717537677369,
+      "baseline_mae_mps": 89.49369416906157,
+      "permuted_mae_mps": 289.7715742732275,
+      "delta_mae_mps": 200.27788010416592
+    }
+  ]
+}

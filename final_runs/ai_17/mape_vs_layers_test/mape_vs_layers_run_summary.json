@@ -1,0 +1,46 @@
+{
+  "job_dir": "/projects/genfwiml/meysam/final_runs/ai_17",
+  "train_script": "/projects/genfwiml/meysam/ai_17/train_vantassel_2022_arch_spectrogram_2dcnn_noaux_same_preproc.py",
+  "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_17/best_model.pt",
+  "test_dir": "/projects/genfwiml/models_with_waveforms/testing",
+  "num_test_samples": 10000,
+  "overall_mean_sample_mape_percent": 21.924937334370615,
+  "overall_median_sample_mape_percent": 14.03977346420288,
+  "overall_min_sample_mape_percent": 2.0125129222869873,
+  "overall_max_sample_mape_percent": 601.7203979492188,
+  "n_layers_min": 1,
+  "n_layers_max": 8,
+  "input_settings": {
+    "architecture": "Vantassel 2022 core + true 2D spectrogram branch",
+    "preset": "paper19_noaug",
+    "expected_time": 500,
+    "max_abs_scaling": true,
+    "robust_preprocessing": false,
+    "augmentation_used_during_test": false,
+    "branch_gates": true,
+    "aux_heads": false,
+    "branch_dropout": {
+      "time": 0.0,
+      "fft": 0.0,
+      "spec": 0.0
+    }
+  },
+  "spectrogram_settings": {
+    "spec_fs": 1000.0,
+    "spec_nperseg": 128,
+    "spec_noverlap": 96,
+    "spec_nfft": 128,
+    "spec_freq_min": 5.0,
+    "spec_freq_max": 150.0,
+    "spec_log_scale": 50.0,
+    "spec_normalize": true,
+    "n_spec_freq": 19,
+    "n_spec_frames": 12
+  },
+  "outputs": {
+    "sample_csv": "/projects/genfwiml/meysam/final_runs/ai_17/mape_vs_layers_test/sample_mape_vs_layers.csv",
+    "summary_csv": "/projects/genfwiml/meysam/final_runs/ai_17/mape_vs_layers_test/mape_by_layers_summary.csv",
+    "scatter_png": "/projects/genfwiml/meysam/final_runs/ai_17/mape_vs_layers_test/mape_vs_n_layers_scatter.png",
+    "mean_png": "/projects/genfwiml/meysam/final_runs/ai_17/mape_vs_layers_test/mean_mape_vs_n_layers.png"
+  }
+}

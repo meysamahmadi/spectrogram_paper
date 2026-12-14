@@ -1,0 +1,23 @@
+{
+  "site_dirs": {
+    "cerec": "/projects/genfwiml/meysam/university_of_arkansas/cerec",
+    "gregg": "/projects/genfwiml/meysam/university_of_arkansas/gregg",
+    "osceola": "/projects/genfwiml/meysam/university_of_arkansas/osceola"
+  },
+  "oct18_refs": {
+    "oct18_stacked_7arrays": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+    "oct18_array4_unstacked_16_to_20": "/projects/genfwiml/meysam/real_field_data_numpy/OCT18_A4_16_to_20_unstacked_prediction_waveforms.npz"
+  },
+  "recursive": true,
+  "expected_receivers": 24,
+  "expected_time": 500,
+  "n_oct18_numeric_candidates": 11,
+  "n_oct18_waveform_candidates": 8,
+  "n_site_numeric_candidates": 18,
+  "n_site_waveform_candidates": 12,
+  "n_file_duplicates": 0,
+  "n_array_duplicates": 3,
+  "n_full_standardized_waveform_duplicates": 0,
+  "n_partial_standardized_waveform_duplicates": 0,
+  "n_near_matches": 0
+}

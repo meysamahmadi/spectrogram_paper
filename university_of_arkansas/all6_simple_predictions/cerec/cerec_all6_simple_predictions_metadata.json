@@ -1,0 +1,57 @@
+{
+  "site_name": "cerec",
+  "site_name_safe": "cerec",
+  "site_dir": "/projects/genfwiml/meysam/university_of_arkansas/cerec",
+  "source_file": "/projects/genfwiml/meysam/university_of_arkansas/cerec/real_prediction_waveforms_model_independent.npz",
+  "source_key_used": "prediction_waveforms_raw_full",
+  "sample_index": 0,
+  "input_waveform_shape_loaded": [
+    1,
+    24,
+    500
+  ],
+  "selected_waveform_shape": [
+    1,
+    24,
+    500
+  ],
+  "data_meta": {
+    "path": "/projects/genfwiml/meysam/university_of_arkansas/cerec/real_prediction_waveforms_model_independent.npz",
+    "requested_key": "",
+    "available_keys": [
+      "prediction_waveforms_raw_full",
+      "prediction_waveforms_raw_first500",
+      "prediction_profiles",
+      "prediction_headings",
+      "zero_pad_seconds"
+    ],
+    "source_key": "prediction_waveforms_raw_full",
+    "source_shape": [
+      1,
+      24,
+      1000
+    ],
+    "standardized_shape": [
+      1,
+      24,
+      500
+    ]
+  },
+  "prediction_npz": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/cerec/cerec_all6_simple_predictions.npz",
+  "figure_png": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/cerec/cerec_all6_simple_predictions.png",
+  "figure_pdf": "/projects/genfwiml/meysam/university_of_arkansas/all6_simple_predictions/cerec/cerec_all6_simple_predictions.pdf",
+  "model_order": [
+    "ai_14",
+    "ai_1",
+    "ai_16",
+    "ai_21",
+    "ai_20",
+    "ai_19"
+  ],
+  "prediction_shape": [
+    6,
+    20,
+    50
+  ],
+  "note": "Simple prediction only. No robustness transforms, no five-shot/stacked experiment, no HVSR overlay."
+}

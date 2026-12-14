@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "mae_mps": 80.20001944419444,
+    "rmse_mps": 142.09120630548614,
+    "mape_percent": 20.261535601310648,
+    "bias_mps_pred_minus_true": -7.342524727205307,
+    "median_absolute_error_mps": 38.016448974609375,
+    "r2": 0.8361188687535888,
+    "pearson_r": 0.9148647946121583,
+    "num_samples": 10000
+  },
+  "summary": [
+    {
+      "mode": "time",
+      "repeats": 5,
+      "mae_mps_mean": 365.6478878186055,
+      "mae_mps_std": 1.727854949560175,
+      "mape_percent_mean": 112.74382524551618,
+      "mape_percent_std": 0.7749660919744819,
+      "delta_mae_mps_mean": 285.4478683744111,
+      "delta_mae_mps_std": 1.727854949560175,
+      "delta_mape_percent_mean": 92.48228964420555,
+      "delta_mape_percent_std": 0.7749660919744789
+    },
+    {
+      "mode": "fft",
+      "repeats": 5,
+      "mae_mps_mean": 95.23885248758214,
+      "mae_mps_std": 0.1882280317118891,
+      "mape_percent_mean": 23.802603637750476,
+      "mape_percent_std": 0.07650513361509582,
+      "delta_mae_mps_mean": 15.038833043387694,
+      "delta_mae_mps_std": 0.18822803171188907,
+      "delta_mape_percent_mean": 3.541068036439828,
+      "delta_mape_percent_std": 0.07650513361509582
+    },
+    {
+      "mode": "both",
+      "repeats": 5,
+      "mae_mps_mean": 375.3865916503234,
+      "mae_mps_std": 1.6902546902692275,
+      "mape_percent_mean": 117.99458675793653,
+      "mape_percent_std": 0.7413911234529752,
+      "delta_mae_mps_mean": 295.186572206129,
+      "delta_mae_mps_std": 1.6902546902692275,
+      "delta_mape_percent_mean": 97.73305115662588,
+      "delta_mape_percent_std": 0.7413911234529782
+    }
+  ],
+  "checkpoint": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732/best_model.pt",
+  "run_dir": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732",
+  "test_dir": "/projects/genfwiml/models_with_waveforms/testing",
+  "preprocess_config": {
+    "augmentation": false,
+    "dc_correction": false,
+    "cosine_taper_ms": 0.0,
+    "bandpass_filter": null,
+    "normalize_x": true,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "norm_x_fft": false,
+    "norm_vs": false,
+    "fft_option": "time_abs",
+    "fft_size_eq_time": false,
+    "target_units": "m/s"
+  },
+  "note": "VB2025 proposed noaug model has two learned branches: time channel and FFT channel. 'both' permutes both branches together."
+}

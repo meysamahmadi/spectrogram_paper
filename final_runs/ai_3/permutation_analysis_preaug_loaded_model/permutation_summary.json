@@ -1,0 +1,65 @@
+{
+  "baseline": {
+    "mae_mps": 100.9445322277674,
+    "rmse_mps": 171.03103774659877,
+    "mape_percent": 25.966959463180466,
+    "bias_mps_pred_minus_true": -16.811534323433133,
+    "median_absolute_error_mps": 50.73974609375,
+    "r2": 0.7625651781464556,
+    "pearson_r": 0.8747418048695215,
+    "num_samples": 10000
+  },
+  "summary": [
+    {
+      "mode": "time",
+      "repeats": 5,
+      "mae_mps_mean": 361.43333562947043,
+      "mae_mps_std": 1.6610002932450079,
+      "mape_percent_mean": 111.71662770179648,
+      "mape_percent_std": 0.7631077906542386,
+      "delta_mae_mps_mean": 260.488803401703,
+      "delta_mae_mps_std": 1.6610002932450079,
+      "delta_mape_percent_mean": 85.74966823861602,
+      "delta_mape_percent_std": 0.7631077906542433
+    },
+    {
+      "mode": "fft",
+      "repeats": 5,
+      "mae_mps_mean": 126.19171515943599,
+      "mae_mps_std": 0.3120569087877032,
+      "mape_percent_mean": 31.30033186823211,
+      "mape_percent_std": 0.20499685473083978,
+      "delta_mae_mps_mean": 25.247182931668583,
+      "delta_mae_mps_std": 0.3120569087877032,
+      "delta_mape_percent_mean": 5.333372405051643,
+      "delta_mape_percent_std": 0.20499685473083978
+    },
+    {
+      "mode": "both",
+      "repeats": 5,
+      "mae_mps_mean": 367.88667351431616,
+      "mae_mps_std": 1.9306893155973441,
+      "mape_percent_mean": 115.21092542183833,
+      "mape_percent_std": 0.8170130557083273,
+      "delta_mae_mps_mean": 266.94214128654875,
+      "delta_mae_mps_std": 1.9306893155973441,
+      "delta_mape_percent_mean": 89.24396595865787,
+      "delta_mape_percent_std": 0.817013055708325
+    }
+  ],
+  "checkpoint": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_preaug_paper24_20260615_184922/best_model.pt",
+  "run_dir": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_preaug_paper24_20260615_184922",
+  "test_dir": "/projects/genfwiml/models_with_waveforms/testing",
+  "preprocess_kwargs": {
+    "dc_correction": true,
+    "cosine_taper_ms": 20.0,
+    "filter_low": 20.0,
+    "filter_high": 50.0,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "fft_size_eq_time": false
+  },
+  "note": "VB2025 proposed model has two learned branches: time channel and FFT channel. 'both' permutes both branches together."
+}

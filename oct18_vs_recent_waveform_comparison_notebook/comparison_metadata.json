@@ -1,0 +1,23 @@
+{
+  "oct_npz": "/projects/genfwiml/meysam/OCT_18_data/real_field_data_numpy/OCT18_7arrays_before_after_stacking_model_independent.npz",
+  "recent_npz": "/projects/genfwiml/meysam/drillfield_noisy_test_2026_08_19/real_field_data_numpy/drillfield_noisy_before_after_stacking_model_independent.npz",
+  "out_dir": "/projects/genfwiml/meysam/oct18_vs_recent_waveform_comparison_notebook",
+  "oct_group": "array_4",
+  "raw_key": "raw_waveforms_full",
+  "lisousi_key": "lisousi_waveforms_full",
+  "recent_groups": [
+    "walking",
+    "dragging_box_parallel",
+    "dragging_box_perpendicular",
+    "hammer_noise"
+  ],
+  "fs_hz": 1000.0,
+  "expected_time_used": 500,
+  "variants": {
+    "raw": "raw_waveforms_full",
+    "lisousi": "lisousi_waveforms_full",
+    "model_processed": "Li/Sousi + DC correction + 20 ms taper + 20\u201350 Hz bandpass + max-abs normalization"
+  },
+  "stacked_metrics_csv": "/projects/genfwiml/meysam/oct18_vs_recent_waveform_comparison_notebook/csv/stacked_oct_vs_recent_waveform_metrics.csv",
+  "unstacked_metrics_csv": "/projects/genfwiml/meysam/oct18_vs_recent_waveform_comparison_notebook/csv/unstacked_mean_oct_vs_recent_waveform_metrics.csv"
+}

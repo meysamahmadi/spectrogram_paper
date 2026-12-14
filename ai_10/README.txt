@@ -1,0 +1,1 @@
+ai_10: AI model only with spectrogram and time.

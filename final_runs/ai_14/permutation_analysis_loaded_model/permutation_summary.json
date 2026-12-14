@@ -1,0 +1,38 @@
+[
+  {
+    "branch": "both",
+    "baseline_mape_percent": 21.986794496110218,
+    "mean_permuted_mape_percent": 117.42296145127241,
+    "std_permuted_mape_percent": 0.7321885564201501,
+    "mean_delta_mape_points": 95.43616695516218,
+    "std_delta_mape_points": 0.7321885564201501,
+    "mean_relative_mape_increase_percent": 434.06130426172956,
+    "baseline_mae_mps": 85.36465381604688,
+    "mean_permuted_mae_mps": 373.473980775057,
+    "mean_delta_mae_mps": 288.1093269590101
+  },
+  {
+    "branch": "fft",
+    "baseline_mape_percent": 21.986794496110218,
+    "mean_permuted_mape_percent": 21.986794496110218,
+    "std_permuted_mape_percent": 0.0,
+    "mean_delta_mape_points": 0.0,
+    "std_delta_mape_points": 0.0,
+    "mean_relative_mape_increase_percent": 0.0,
+    "baseline_mae_mps": 85.36465381604688,
+    "mean_permuted_mae_mps": 85.36465381604688,
+    "mean_delta_mae_mps": 0.0
+  },
+  {
+    "branch": "time",
+    "baseline_mape_percent": 21.986794496110218,
+    "mean_permuted_mape_percent": 116.74070641785957,
+    "std_permuted_mape_percent": 0.9297089517917083,
+    "mean_delta_mape_points": 94.75391192174934,
+    "std_delta_mape_points": 0.9297089517917084,
+    "mean_relative_mape_increase_percent": 430.9582824295405,
+    "baseline_mae_mps": 85.36465381604688,
+    "mean_permuted_mae_mps": 371.91615884267947,
+    "mean_delta_mae_mps": 286.5515050266326
+  }
+]

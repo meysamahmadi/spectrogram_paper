@@ -1,0 +1,11 @@
+{
+  "shuffle_mode": "sample_time_channel",
+  "n_images": 10000,
+  "baseline_mape_percent": 27.973333109375,
+  "shuffled_mape_percent_mean": 79.88362218875,
+  "shuffled_mape_percent_std": 0.18587787167155737,
+  "delta_mape_percent_mean": 51.91028907937499,
+  "delta_mape_percent_std": 0.18587787167155737,
+  "repeats": 5,
+  "runtime_seconds": 19.808879613876343
+}

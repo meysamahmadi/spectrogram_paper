@@ -1,0 +1,25 @@
+{
+  "example_index": 0,
+  "time_model_shape": [
+    22,
+    250
+  ],
+  "fft_model_shape": [
+    22,
+    250
+  ],
+  "spectrogram_2d_shape_after_receiver_removal": [
+    22,
+    19,
+    12
+  ],
+  "spectrogram_receiver_shape": [
+    19,
+    12
+  ],
+  "target_shape": [
+    20,
+    50
+  ],
+  "stft_theta_samples": 196.7785186767578
+}

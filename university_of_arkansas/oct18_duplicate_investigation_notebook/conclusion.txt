@@ -1,0 +1,20 @@
+OCT18 duplicate investigation conclusion
+============================================================
+
+No file-level exact duplicates found.
+
+RAW ARRAY-LEVEL EXACT DUPLICATES FOUND.
+- /projects/genfwiml/meysam/university_of_arkansas/cerec/real_prediction_waveforms_model_independent.npz [zero_pad_seconds] == /projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz [zero_pad_seconds]
+- /projects/genfwiml/meysam/university_of_arkansas/gregg/real_prediction_waveforms_model_independent.npz [zero_pad_seconds] == /projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz [zero_pad_seconds]
+- /projects/genfwiml/meysam/university_of_arkansas/osceola/real_prediction_waveforms_model_independent.npz [zero_pad_seconds] == /projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz [zero_pad_seconds]
+
+No exact or tight standardized waveform duplicates found.
+
+No suspicious near-matches with correlation > 0.999 found.
+
+Important files saved:
+- /projects/genfwiml/meysam/university_of_arkansas/oct18_duplicate_investigation_notebook/numeric_array_inventory.csv
+- /projects/genfwiml/meysam/university_of_arkansas/oct18_duplicate_investigation_notebook/exact_duplicate_files.csv
+- /projects/genfwiml/meysam/university_of_arkansas/oct18_duplicate_investigation_notebook/exact_duplicate_arrays.csv
+- /projects/genfwiml/meysam/university_of_arkansas/oct18_duplicate_investigation_notebook/waveform_match_summary.csv
+- /projects/genfwiml/meysam/university_of_arkansas/oct18_duplicate_investigation_notebook/waveform_best_matches.csv

@@ -1,0 +1,79 @@
+{
+  "task": "seven_arrays",
+  "output_npz": "/projects/genfwiml/meysam/common_ai_prediction_outputs_ai31/original_20260711/seven_arrays/all_models/all6_seven_arrays_predictions.npz",
+  "oct_npz": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+  "oct_key_used": "prediction_waveforms_raw_full",
+  "data_meta": {
+    "path": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+    "requested_key": "",
+    "available_keys": [
+      "prediction_waveforms_raw_full",
+      "prediction_waveforms_raw_first500",
+      "prediction_profiles",
+      "prediction_headings",
+      "zero_pad_seconds"
+    ],
+    "source_key": "prediction_waveforms_raw_full",
+    "source_shape": [
+      7,
+      24,
+      1000
+    ],
+    "standardized_shape": [
+      7,
+      24,
+      500
+    ]
+  },
+  "prediction_shape": [
+    6,
+    7,
+    20,
+    50
+  ],
+  "model_order": [
+    "ai_14",
+    "ai_1",
+    "ai_16",
+    "ai_21",
+    "ai_20",
+    "ai_original_jul11"
+  ],
+  "line_source_correction": {
+    "applied": false,
+    "method": "direct_wave",
+    "source_time_s": "auto",
+    "phase_velocity_mps": 250.0,
+    "hybrid_offsets_m": [
+      4.0,
+      12.0
+    ],
+    "receiver_offsets_m": [
+      -23.0,
+      -21.0,
+      -19.0,
+      -17.0,
+      -15.0,
+      -13.0,
+      -11.0,
+      -9.0,
+      -7.0,
+      -5.0,
+      -3.0,
+      -1.0,
+      1.0,
+      3.0,
+      5.0,
+      7.0,
+      9.0,
+      11.0,
+      13.0,
+      15.0,
+      17.0,
+      19.0,
+      21.0,
+      23.0
+    ],
+    "reference": "Forbriger, Groos & Schaefer (2014), GJI 198, doi:10.1093/gji/ggu199"
+  }
+}

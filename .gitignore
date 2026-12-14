@@ -1,0 +1,22 @@
+# ignore everything...
+*
+# ...but look inside folders
+!*/
+# ...and keep code and small text files
+!.gitignore
+!*.py
+!*.ipynb
+!*.sh
+!*.slurm
+!*.sbatch
+!*.yml
+!*.yaml
+!*.json
+!*.md
+!*.txt
+# LaTeX (if the paper is written here)
+!*.tex
+!*.bib
+!*.sty
+!*.cls
+!*.bst

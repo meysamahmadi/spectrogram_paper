@@ -1,0 +1,34 @@
+{
+    "description": "Before-stacking and after-stacking waveforms for dragging_box_perpendicular. Before stacking means each .dat file was processed separately. After stacking means all .dat files in the group were passed together to load_model.get_raw_lisousi().",
+    "array_id": "drillfield_noisy_test_2026_08_19",
+    "group_name": "dragging_box_perpendicular",
+    "file_ids": [
+        "26.dat",
+        "27.dat",
+        "28.dat",
+        "29.dat",
+        "30.dat"
+    ],
+    "n_before_stacking_samples": 5,
+    "n_after_stacking_samples": 1,
+    "raw_before_stacking_shape": [
+        5,
+        24,
+        1000
+    ],
+    "lisousi_before_stacking_shape": [
+        5,
+        24,
+        1000
+    ],
+    "raw_after_stacking_shape": [
+        24,
+        1000
+    ],
+    "lisousi_after_stacking_shape": [
+        24,
+        1000
+    ],
+    "shape_before_stacking": "(n_files, 24 receivers, n_times)",
+    "shape_after_stacking": "(24 receivers, n_times)"
+}

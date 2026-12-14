@@ -1,0 +1,42 @@
+{
+  "task": "seven_arrays",
+  "output_npz": "/projects/genfwiml/meysam/common_ai_prediction_outputs/seven_arrays/all_models/all6_seven_arrays_predictions.npz",
+  "oct_npz": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+  "oct_key_used": "prediction_waveforms_raw_full",
+  "data_meta": {
+    "path": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+    "requested_key": "",
+    "available_keys": [
+      "prediction_waveforms_raw_full",
+      "prediction_waveforms_raw_first500",
+      "prediction_profiles",
+      "prediction_headings",
+      "zero_pad_seconds"
+    ],
+    "source_key": "prediction_waveforms_raw_full",
+    "source_shape": [
+      7,
+      24,
+      1000
+    ],
+    "standardized_shape": [
+      7,
+      24,
+      500
+    ]
+  },
+  "prediction_shape": [
+    6,
+    7,
+    20,
+    50
+  ],
+  "model_order": [
+    "ai_14",
+    "ai_1",
+    "ai_16",
+    "ai_21",
+    "ai_20",
+    "ai_19"
+  ]
+}

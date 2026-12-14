@@ -1,0 +1,37 @@
+{
+  "model_id": "ai_21",
+  "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_21/best_model.pt",
+  "common_out_dir": "/projects/genfwiml/meysam/common_ai_prediction_outputs",
+  "device": "cuda",
+  "vmin": 0.0,
+  "vmax": 1000.0,
+  "tasks": {
+    "robustness": true,
+    "seven_arrays": true,
+    "five_shots_vs_stacked": true
+  },
+  "preprocessing": {
+    "dc_correction": true,
+    "cosine_taper_ms": 20.0,
+    "bandpass_filter_hz": [
+      20.0,
+      50.0
+    ],
+    "bandpass_order": 5,
+    "normalize_x": true,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "fft_option": "time_abs",
+    "fft_size_eq_time": false,
+    "model_uses_fft_channel": false,
+    "expected_model_input_shape": [
+      2,
+      24,
+      500
+    ],
+    "target_units": "m/s",
+    "note": "Training augmentations/PSD-SNR noise are training-only and are not applied during inference."
+  }
+}

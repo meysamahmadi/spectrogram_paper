@@ -1,0 +1,57 @@
+{
+  "job_dir": "/projects/genfwiml/meysam/final_runs/ai_22",
+  "train_script": "/projects/genfwiml/meysam/ai_22/train_vantassel_2022_arch_preaug_spectrogram_2dcnn_noaux_psd_snr_noise.py",
+  "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_22/best_model.pt",
+  "test_dir": "/projects/genfwiml/models_with_waveforms/testing",
+  "num_test_samples": 10000,
+  "overall_mean_sample_mape_percent": 24.154249859666823,
+  "overall_median_sample_mape_percent": 16.437386512756348,
+  "overall_min_sample_mape_percent": 2.956130266189575,
+  "overall_max_sample_mape_percent": 666.1095581054688,
+  "n_layers_min": 1,
+  "n_layers_max": 8,
+  "preprocessing_settings": {
+    "architecture": "Vantassel 2022 core + true 2D spectrogram branch",
+    "expected_time": 500,
+    "dc_correction": true,
+    "cosine_taper_ms": 20.0,
+    "filter_low": 20.0,
+    "filter_high": 50.0,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "augmentation_used_during_test": false,
+    "psd_snr_noise_used_during_test": false,
+    "white_jitter_training": false,
+    "psd_snr_colored_noise_training": true
+  },
+  "spectrogram_settings": {
+    "spec_source": "preband",
+    "spec_fs": 1000.0,
+    "spec_nperseg": 128,
+    "spec_noverlap": 96,
+    "spec_nfft": 128,
+    "spec_freq_min": 5.0,
+    "spec_freq_max": 150.0,
+    "spec_log_scale": 50.0,
+    "spec_filter_low": 5.0,
+    "spec_filter_high": 120.0,
+    "spec_normalize": true,
+    "n_spec_freq": 19,
+    "n_spec_frames": 12
+  },
+  "architecture_settings": {
+    "use_branch_gates": true,
+    "use_aux_heads": false,
+    "p_drop_time_branch": 0.0,
+    "p_drop_fft_branch": 0.0,
+    "p_drop_spec_branch": 0.0
+  },
+  "outputs": {
+    "sample_csv": "/projects/genfwiml/meysam/final_runs/ai_22/mape_vs_layers_test/sample_mape_vs_layers.csv",
+    "summary_csv": "/projects/genfwiml/meysam/final_runs/ai_22/mape_vs_layers_test/mape_by_layers_summary.csv",
+    "scatter_png": "/projects/genfwiml/meysam/final_runs/ai_22/mape_vs_layers_test/mape_vs_n_layers_scatter.png",
+    "mean_png": "/projects/genfwiml/meysam/final_runs/ai_22/mape_vs_layers_test/mean_mape_vs_n_layers.png"
+  }
+}

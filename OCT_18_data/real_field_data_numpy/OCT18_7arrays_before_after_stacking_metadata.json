@@ -1,0 +1,86 @@
+{
+    "description": "Combined drillfield noisy test dataset with before-stacking individual records and after-stacking group records. Includes both raw and Li/Sousi-corrected waveforms.",
+    "base_dir": "/projects/genfwiml/meysam/OCT_18_data",
+    "data_dir": "/projects/genfwiml/meysam/OCT_18_data/Data",
+    "groups": {
+        "array_1": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "array_2": [
+            6,
+            7,
+            8,
+            9,
+            10
+        ],
+        "array_3": [
+            11,
+            12,
+            13,
+            14,
+            15
+        ],
+        "array_4": [
+            16,
+            17,
+            18,
+            19,
+            20
+        ],
+        "array_5": [
+            21,
+            22,
+            23,
+            24,
+            25
+        ],
+        "array_6": [
+            26,
+            27,
+            28,
+            29,
+            30
+        ],
+        "array_7": [
+            31,
+            32,
+            33,
+            34,
+            35
+        ]
+    },
+    "n_total_samples": 42,
+    "raw_waveforms_full_shape": [
+        42,
+        24,
+        1000
+    ],
+    "lisousi_waveforms_full_shape": [
+        42,
+        24,
+        1000
+    ],
+    "raw_waveforms_first500_shape": [
+        42,
+        24,
+        500
+    ],
+    "lisousi_waveforms_first500_shape": [
+        42,
+        24,
+        500
+    ],
+    "shape_convention": "(n_samples, 24 receivers, n_times)",
+    "important_keys": {
+        "raw_waveforms_full": "raw before/after stacking waveforms",
+        "raw_waveforms_first500": "first 500 samples of raw waveforms",
+        "lisousi_waveforms_full": "Li/Sousi-corrected before/after stacking waveforms",
+        "lisousi_waveforms_first500": "first 500 samples of Li/Sousi-corrected waveforms",
+        "stacking_status": "before_stacking or after_stacking for each sample",
+        "group_names": "noise group for each sample"
+    }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "label": "drillfield_June28_raw",
+    "path": "/projects/genfwiml/meysam/real_field_data_numpy/drillfield_June28_raw.npy",
+    "status": "completed",
+    "input_shape_original": [
+      24,
+      1000
+    ],
+    "waveform_shape_standardized": [
+      1,
+      24,
+      500
+    ],
+    "model_input_shape": [
+      1,
+      2,
+      24,
+      500
+    ],
+    "spectrogram_input_shape": [
+      1,
+      24,
+      19,
+      12
+    ],
+    "prediction_shape": [
+      1,
+      20,
+      50
+    ],
+    "prediction_min_mps": -49.258052825927734,
+    "prediction_max_mps": 1057.3153076171875,
+    "prediction_mean_mps": 785.04248046875,
+    "prediction_std_mps": 144.04275512695312
+  },
+  {
+    "label": "drillfield_June28_lisousi",
+    "path": "/projects/genfwiml/meysam/real_field_data_numpy/drillfield_June28_lisousi.npy",
+    "status": "completed",
+    "input_shape_original": [
+      24,
+      1000
+    ],
+    "waveform_shape_standardized": [
+      1,
+      24,
+      500
+    ],
+    "model_input_shape": [
+      1,
+      2,
+      24,
+      500
+    ],
+    "spectrogram_input_shape": [
+      1,
+      24,
+      19,
+      12
+    ],
+    "prediction_shape": [
+      1,
+      20,
+      50
+    ],
+    "prediction_min_mps": 52.786964416503906,
+    "prediction_max_mps": 1040.370361328125,
+    "prediction_mean_mps": 838.9395141601562,
+    "prediction_std_mps": 186.77825927734375
+  }
+]

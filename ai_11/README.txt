@@ -1,0 +1,1 @@
+ai_11: AI model only with spectrogram and frequency.

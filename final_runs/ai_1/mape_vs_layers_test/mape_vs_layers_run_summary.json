@@ -1,0 +1,18 @@
+{
+  "run_dir": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732",
+  "checkpoint": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732/best_model.pt",
+  "test_dir": "/projects/genfwiml/models_with_waveforms/testing",
+  "num_test_samples": 10000,
+  "overall_mean_sample_mape_percent": 20.38367715547085,
+  "overall_median_sample_mape_percent": 13.380483150482178,
+  "overall_min_sample_mape_percent": 2.2574622631073,
+  "overall_max_sample_mape_percent": 574.4852905273438,
+  "n_layers_min": 1,
+  "n_layers_max": 8,
+  "outputs": {
+    "sample_csv": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732/mape_vs_layers_test/sample_mape_vs_layers.csv",
+    "summary_csv": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732/mape_vs_layers_test/mape_by_layers_summary.csv",
+    "scatter_png": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732/mape_vs_layers_test/mape_vs_n_layers_scatter.png",
+    "mean_png": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732/mape_vs_layers_test/mean_mape_vs_n_layers.png"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "method": "Leiber et al. (2022) differentiable fixed-size STFT, Section 3",
+  "learnable": true,
+  "N_window_support_samples": 256,
+  "frame_centres": "same as scipy frames of spec_nperseg samples",
+  "hop_samples": 32,
+  "theta_init_samples": 200.0,
+  "theta_final_samples": 196.7785186767578,
+  "theta_final_ms": 196.7785186767578,
+  "theta_min_samples": 16.0,
+  "theta_max_samples": 256.0
+}

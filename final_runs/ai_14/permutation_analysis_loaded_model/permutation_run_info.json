@@ -1,0 +1,17 @@
+{
+  "checkpoint": "/projects/genfwiml/fwi_training_runs/vb2022_arch_same_data_noaug_20260709_151301/best_model.pt",
+  "test_dir": "/projects/genfwiml/models_with_waveforms/testing",
+  "output_dir": "/projects/genfwiml/fwi_training_runs/vb2022_arch_same_data_noaug_20260709_151301/permutation_analysis_loaded_model",
+  "preset": "paper19_noaug",
+  "normalize_x": true,
+  "expected_time": 500,
+  "batch_size": 32,
+  "num_workers": 8,
+  "branches": [
+    "time",
+    "fft",
+    "both"
+  ],
+  "perm_repeats": 5,
+  "note": "For this Vantassel 2022 architecture, FFT permutation should have near-zero effect because the model forward pass ignores x[:,1]."
+}

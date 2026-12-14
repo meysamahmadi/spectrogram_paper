@@ -1,0 +1,56 @@
+{
+  "unstacked_npz": "/projects/genfwiml/meysam/real_field_data_numpy/OCT18_A4_16_to_20_unstacked_prediction_waveforms.npz",
+  "unstacked_key": "prediction_waveforms",
+  "unstacked_available_keys": [
+    "raw_waveforms_unstacked_full",
+    "raw_waveforms_unstacked_first500",
+    "lisousi_waveforms_unstacked_full",
+    "lisousi_waveforms_unstacked_first500",
+    "prediction_waveforms",
+    "prediction_waveforms_first500",
+    "prediction_profiles",
+    "prediction_headings",
+    "file_ids",
+    "array_id"
+  ],
+  "unstacked_all_shape": [
+    5,
+    24,
+    1000
+  ],
+  "unstacked_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "stacked_npz": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+  "stacked_key": "prediction_waveforms_raw_full",
+  "stacked_available_keys": [
+    "prediction_waveforms_raw_full",
+    "prediction_waveforms_raw_first500",
+    "prediction_profiles",
+    "prediction_headings",
+    "zero_pad_seconds"
+  ],
+  "stacked_all_shape": [
+    7,
+    24,
+    1000
+  ],
+  "stacked_sample_index_used": 3,
+  "combined_waveform_shape": [
+    6,
+    24,
+    1000
+  ],
+  "column_labels": [
+    "Shot 1",
+    "Shot 2",
+    "Shot 3",
+    "Shot 4",
+    "Shot 5",
+    "Stacked"
+  ]
+}

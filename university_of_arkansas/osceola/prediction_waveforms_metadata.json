@@ -1,0 +1,20 @@
+{
+    "description": "Model-independent real-data prediction inputs. These are raw prediction waveforms before model-specific preprocessing.",
+    "waveform_shape_full": [
+        1,
+        24,
+        1000
+    ],
+    "waveform_shape_first500": [
+        1,
+        24,
+        500
+    ],
+    "shape_convention": "(n_samples, 24 receivers, n_times)",
+    "n_samples": 1,
+    "n_receivers": 24,
+    "n_times_full": 1000,
+    "n_times_first500": 500,
+    "zero_pad_seconds": 0.02,
+    "important_note": "Use prediction_waveforms_raw_full or prediction_waveforms_raw_first500 as model input. Do not use proc_waveforms/pred_data because those are model-specific processed inputs."
+}

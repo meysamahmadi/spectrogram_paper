@@ -1,0 +1,81 @@
+{
+  "model": "ai_16",
+  "architecture": "VB2025 time+FFT CNN + true 2D-CNN spectrogram branch, no preprocessing/no augmentation",
+  "job_dir": "/projects/genfwiml/meysam/final_runs/ai_16",
+  "train_script": "/projects/genfwiml/meysam/ai_16/train_vantassel_spectrogram_2dcnn_no_preproc_noaug.py",
+  "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_16/best_model.pt",
+  "output_dir": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation",
+  "test_preprocessing": {
+    "normalize_x": true,
+    "dc_correction": false,
+    "cosine_taper_ms": 0.0,
+    "bandpass_filter": null,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "augmentation_used_during_test": false,
+    "training_augmentation": false,
+    "psd_snr_noise_used_during_test": false
+  },
+  "spectrogram": {
+    "spec_fs": 1000.0,
+    "spec_nperseg": 128,
+    "spec_noverlap": 96,
+    "spec_nfft": 128,
+    "spec_freq_min": 5.0,
+    "spec_freq_max": 150.0,
+    "spec_log_scale": 50.0,
+    "use_branch_gates": true
+  },
+  "datasets": [
+    {
+      "name": "clean",
+      "severity_multiplier": 0.0,
+      "test_dir": "/projects/genfwiml/models_with_waveforms/testing"
+    },
+    {
+      "name": "low",
+      "severity_multiplier": 0.5,
+      "test_dir": "/projects/genfwiml/models_with_waveforms_colored_noise_severity_tests/low/testing"
+    },
+    {
+      "name": "medium",
+      "severity_multiplier": 1.0,
+      "test_dir": "/projects/genfwiml/models_with_waveforms_colored_noise_severity_tests/medium/testing"
+    },
+    {
+      "name": "high",
+      "severity_multiplier": 2.0,
+      "test_dir": "/projects/genfwiml/models_with_waveforms_colored_noise_severity_tests/high/testing"
+    }
+  ],
+  "branch_permutation": {
+    "enabled": true,
+    "perm_repeats": 5,
+    "conditions": [
+      "baseline",
+      "permute_time",
+      "permute_fft",
+      "permute_spectrogram",
+      "permute_time_fft",
+      "permute_time_spectrogram",
+      "permute_fft_spectrogram",
+      "permute_all"
+    ],
+    "note": "AI-16 uses time-domain, FFT-amplitude, and spectrogram branches. permute_time, permute_fft, and permute_spectrogram each measure one branch contribution."
+  },
+  "outputs": {
+    "metrics_by_dataset": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation/metrics_by_dataset.csv",
+    "sample_metrics_baseline": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation/sample_metrics_baseline.csv",
+    "layer_metrics_baseline": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation/layer_metrics_baseline.csv",
+    "layer_noise_degradation_vs_clean": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation/layer_noise_degradation_vs_clean.csv",
+    "branch_permutation_repeats": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation/branch_permutation_repeats.csv",
+    "branch_permutation_summary": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation/branch_permutation_summary.csv",
+    "branch_importance_delta_mape": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation/branch_importance_delta_mape.csv",
+    "noise_severity_mape_plot": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation/noise_severity_mape.png",
+    "layer_noise_interaction_plot": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation/layer_noise_interaction_mape.png",
+    "layer_noise_degradation_plot": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation/layer_noise_degradation_vs_clean.png",
+    "branch_permutation_plot": "/projects/genfwiml/meysam/final_runs/ai_16/noisy_test_evaluation/branch_permutation_delta_mape.png"
+  }
+}

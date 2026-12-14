@@ -1,0 +1,18 @@
+{
+  "mae_mps": 84.63375733464221,
+  "rmse_mps": 148.50330517187626,
+  "mape_percent": 20.778412245681725,
+  "bias_mps_pred_minus_true": -14.62948424210375,
+  "median_absolute_error_mps": 40.8848876953125,
+  "r2": 0.8209943289907513,
+  "pearson_r": 0.9070664259860691,
+  "loss_mae_mps": 84.63376142578124,
+  "num_test_samples": 10000,
+  "best_epoch": 59,
+  "best_val_mae_mps": 84.33047545166016,
+  "learned_branch_gates_time_fft_spectrogram": [
+    1.3085428476333618,
+    1.080364465713501,
+    0.9465013146400452
+  ]
+}

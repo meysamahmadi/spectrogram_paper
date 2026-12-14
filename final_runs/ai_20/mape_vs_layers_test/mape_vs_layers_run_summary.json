@@ -1,0 +1,30 @@
+{
+  "job_dir": "/projects/genfwiml/meysam/final_runs/ai_20",
+  "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_20/best_model.pt",
+  "test_dir": "/projects/genfwiml/models_with_waveforms/testing",
+  "num_test_samples": 10000,
+  "overall_mean_sample_mape_percent": 26.443504926896097,
+  "overall_median_sample_mape_percent": 16.6389741897583,
+  "overall_min_sample_mape_percent": 2.3357086181640625,
+  "overall_max_sample_mape_percent": 876.9730834960938,
+  "n_layers_min": 1,
+  "n_layers_max": 8,
+  "test_preprocessing": {
+    "dc_correction": true,
+    "cosine_taper_ms": 20.0,
+    "filter_low": 20.0,
+    "filter_high": 50.0,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "fft_size_eq_time": false,
+    "psd_snr_noise_applied_to_test": false
+  },
+  "outputs": {
+    "sample_csv": "/projects/genfwiml/meysam/final_runs/ai_20/mape_vs_layers_test/sample_mape_vs_layers.csv",
+    "summary_csv": "/projects/genfwiml/meysam/final_runs/ai_20/mape_vs_layers_test/mape_by_layers_summary.csv",
+    "scatter_png": "/projects/genfwiml/meysam/final_runs/ai_20/mape_vs_layers_test/mape_vs_n_layers_scatter.png",
+    "mean_png": "/projects/genfwiml/meysam/final_runs/ai_20/mape_vs_layers_test/mean_mape_vs_n_layers.png"
+  }
+}

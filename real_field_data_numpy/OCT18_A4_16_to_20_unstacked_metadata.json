@@ -1,0 +1,39 @@
+{
+    "description": "Unstacked real-data waveforms for OCT18_A4, files 16.dat to 20.dat. Each .dat file was processed separately using load_model.get_raw_lisousi(). No multi-shot stacking was used.",
+    "array_id": "OCT18_A4",
+    "file_ids": [
+        "16.dat",
+        "17.dat",
+        "18.dat",
+        "19.dat",
+        "20.dat"
+    ],
+    "n_files": 5,
+    "shape_convention": "(n_unstacked_files, 24 receivers, n_times)",
+    "raw_waveforms_unstacked_full_shape": [
+        5,
+        24,
+        1000
+    ],
+    "lisousi_waveforms_unstacked_full_shape": [
+        5,
+        24,
+        1000
+    ],
+    "raw_waveforms_unstacked_first500_shape": [
+        5,
+        24,
+        500
+    ],
+    "lisousi_waveforms_unstacked_first500_shape": [
+        5,
+        24,
+        500
+    ],
+    "profile_shape": [
+        5,
+        20,
+        50
+    ],
+    "important_note": "Use lisousi_waveforms_unstacked_full or prediction_waveforms as the unstacked Li/Sousi-corrected prediction input. There are 5 samples here, one for each file from 16.dat to 20.dat."
+}

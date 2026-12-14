@@ -1,0 +1,949 @@
+import os
+import glob
+import json
+import math
+import copy
+import argparse
+from pathlib import Path
+
+import h5py
+import numpy as np
+import scipy.signal
+
+import torch
+import torch.nn as nn
+from torch.utils.data import Dataset, DataLoader
+
+
+# ============================================================
+# Reproducibility
+# ============================================================
+
+def set_seed(seed=7):
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
+
+# ============================================================
+# Vs preprocessing
+# Same target logic as before: crop + pool to 20 x 50
+# ============================================================
+
+def get_trunc_y_or_z_index(y_or_z_lim, del_yz, trunc_start_yz, trunc_end_yz):
+    curr_yz_index = np.arange(0, y_or_z_lim + del_yz / 2, del_yz)
+    condition = (curr_yz_index >= trunc_start_yz) & (curr_yz_index < trunc_end_yz)
+    return np.argwhere(condition).flatten()
+
+
+def truncate_read_files_vs(
+    vs,
+    y_lim=60,
+    del_y=0.25,
+    trunc_start_y=5,
+    trunc_end_y=55,
+    z_lim=25,
+    del_z=0.25,
+    trunc_start_z=0,
+    trunc_end_z=20,
+):
+    trunc_y_index = get_trunc_y_or_z_index(
+        y_lim, del_y, trunc_start_y, trunc_end_y
+    )
+    trunc_z_index = get_trunc_y_or_z_index(
+        z_lim, del_z, trunc_start_z, trunc_end_z
+    )
+
+    return vs[:, :, trunc_y_index][:, trunc_z_index, :]
+
+
+def pooling_multi(array, kernel_size_2d=(4, 4), method="mean", dtype="float32"):
+    assert array.ndim == 3, f"Expected array shape (N, Z, Y), got {array.shape}"
+
+    kz, ky = kernel_size_2d
+    n, z, y = array.shape
+
+    if z % kz != 0 or y % ky != 0:
+        raise ValueError(
+            f"Array shape {array.shape} is not divisible by pooling kernel {kernel_size_2d}"
+        )
+
+    array = array.reshape(n, z // kz, kz, y // ky, ky)
+
+    if method == "mean":
+        pooled = np.nanmean(array, axis=(2, 4))
+    elif method == "max":
+        pooled = np.nanmax(array, axis=(2, 4))
+    else:
+        raise ValueError("method must be 'mean' or 'max'")
+
+    return pooled.astype(dtype)
+
+
+def preprocess_vs(vs_raw):
+    vs = np.asarray(vs_raw)
+
+    if vs.ndim == 2:
+        vs = vs[None, ...]
+
+    vs = truncate_read_files_vs(
+        vs,
+        y_lim=60,
+        del_y=0.25,
+        trunc_start_y=5,
+        trunc_end_y=55,
+        z_lim=25,
+        del_z=0.25,
+        trunc_start_z=0,
+        trunc_end_z=20,
+    )
+
+    vs = pooling_multi(vs, kernel_size_2d=(4, 4), method="mean")[0]
+
+    if vs.shape != (20, 50):
+        raise ValueError(f"Expected Vs target shape (20, 50), got {vs.shape}")
+
+    return vs.astype(np.float32)
+
+
+# ============================================================
+# Waveform preprocessing
+# Time + FFT channel, based on your previous preprocessing logic
+# ============================================================
+
+def sanitize_waveform_shape(waveform, expected_receivers=24, expected_time=500):
+    waveform = np.asarray(waveform)
+    waveform = np.squeeze(waveform)
+
+    if waveform.ndim != 2:
+        raise ValueError(f"Expected waveform to be 2D after squeeze, got {waveform.shape}")
+
+    if waveform.shape[0] == expected_receivers:
+        pass
+    elif waveform.shape[1] == expected_receivers:
+        waveform = waveform.T
+    else:
+        raise ValueError(
+            f"Cannot identify receiver dimension. Expected {expected_receivers} receivers, got {waveform.shape}"
+        )
+
+    if waveform.shape[0] != expected_receivers:
+        raise ValueError(f"Expected {expected_receivers} receivers, got {waveform.shape[0]}")
+
+    n_time = waveform.shape[1]
+
+    if n_time > expected_time:
+        waveform = waveform[:, :expected_time]
+    elif n_time < expected_time:
+        pad_width = expected_time - n_time
+        waveform = np.pad(waveform, ((0, 0), (0, pad_width)), mode="constant")
+
+    return waveform.astype(np.float32)
+
+
+def dc_correct_batch(waveforms):
+    return waveforms - np.mean(waveforms, axis=2, keepdims=True)
+
+
+def rfft(amplitude, **kwargs):
+    n = kwargs.get("n", amplitude.shape[-1])
+    fft = np.fft.rfft(amplitude, **kwargs)
+    fft *= 2 / min(amplitude.shape[-1], n)
+    return fft
+
+
+def make_time_fft_input(waveform, expected_time=500, normalize=True):
+    """
+    Input:
+        waveform: (24, 500)
+
+    Output:
+        x_time_fft: (2, 24, 500)
+            channel 0 = time-domain waveform
+            channel 1 = FFT amplitude stored into length 500
+    """
+
+    waveform = waveform.astype(np.float32)
+    waveform = waveform[None, :, :]
+    waveform = dc_correct_batch(waveform)[0]
+
+    n_time = waveform.shape[-1]
+    n_fft = n_time * 2 - 1
+
+    fft_complex = rfft(waveform, n=n_fft, axis=-1)
+    fft_amp = np.abs(fft_complex).astype(np.float32)
+
+    fft_channel = np.zeros_like(waveform, dtype=np.float32)
+    fft_channel[:, :fft_amp.shape[-1]] = fft_amp
+
+    if normalize:
+        time_max = np.max(np.abs(waveform)) + 1e-12
+        fft_max = np.max(np.abs(fft_channel)) + 1e-12
+
+        waveform = waveform / time_max
+        fft_channel = fft_channel / fft_max
+
+    x = np.stack([waveform, fft_channel], axis=0)
+
+    if x.shape != (2, 24, expected_time):
+        raise ValueError(f"Expected time/FFT input shape (2, 24, {expected_time}), got {x.shape}")
+
+    return x.astype(np.float32), waveform.astype(np.float32)
+
+
+# ============================================================
+# Spectrogram preprocessing
+# ============================================================
+
+def make_spectrogram_input(
+    waveform_dc,
+    fs=1000.0,
+    nperseg=64,
+    noverlap=56,
+    nfft=128,
+    remove_receivers=True,
+    normalize=True,
+):
+    """
+    Input:
+        waveform_dc: (24, 500), already DC corrected
+
+    Output:
+        spec_input: (22, F, T) if remove_receivers=True
+                    receiver dimension is used as CNN channel dimension
+    """
+
+    specs = []
+
+    for rec in range(waveform_dc.shape[0]):
+        f, t, sxx = scipy.signal.spectrogram(
+            waveform_dc[rec],
+            fs=fs,
+            window="hann",
+            nperseg=nperseg,
+            noverlap=noverlap,
+            nfft=nfft,
+            detrend=False,
+            scaling="density",
+            mode="magnitude",
+        )
+
+        specs.append(sxx.astype(np.float32))
+
+    spec = np.stack(specs, axis=0)
+
+    if remove_receivers:
+        spec = np.concatenate([spec[:11], spec[13:]], axis=0)
+
+    if normalize:
+        spec = spec / (np.max(np.abs(spec)) + 1e-12)
+
+    return spec.astype(np.float32)
+
+
+# ============================================================
+# File discovery and sample indexing
+# ============================================================
+
+def discover_hdf5_files(folder):
+    files = sorted(glob.glob(os.path.join(folder, "*.hdf5")))
+
+    if len(files) == 0:
+        files = sorted(glob.glob(os.path.join(folder, "*.h5")))
+
+    if len(files) == 0:
+        raise FileNotFoundError(f"No HDF5 files found in {folder}")
+
+    return files
+
+
+def build_sample_index(files):
+    sample_index = []
+
+    for file_path in files:
+        with h5py.File(file_path, "r") as f:
+            n_samples = f["data_after_utils"]["waveforms_r30"].shape[0]
+
+        for i in range(n_samples):
+            sample_index.append((file_path, i))
+
+    return sample_index
+
+
+def compute_train_vs_min_max(train_files):
+    print("Computing train Vs min/max after cropping and pooling...")
+
+    global_min = np.inf
+    global_max = -np.inf
+    count = 0
+
+    for file_path in train_files:
+        print(f"  scanning {file_path}")
+
+        with h5py.File(file_path, "r") as f:
+            vs_dataset = f["data_after_utils"]["vs"]
+
+            for i in range(vs_dataset.shape[0]):
+                vs = preprocess_vs(vs_dataset[i])
+                global_min = min(global_min, float(np.nanmin(vs)))
+                global_max = max(global_max, float(np.nanmax(vs)))
+                count += 1
+
+    if count == 0:
+        raise RuntimeError("No training samples found.")
+
+    print(f"Train Vs min = {global_min}")
+    print(f"Train Vs max = {global_max}")
+
+    return global_min, global_max
+
+
+# ============================================================
+# Dataset
+# ============================================================
+
+class FWISpectrogramDataset(Dataset):
+    def __init__(
+        self,
+        files,
+        expected_time=500,
+        vs_min=None,
+        vs_max=None,
+        fs=1000.0,
+        nperseg=64,
+        noverlap=56,
+        nfft=128,
+    ):
+        self.files = files
+        self.sample_index = build_sample_index(files)
+
+        self.expected_time = expected_time
+        self.vs_min = vs_min
+        self.vs_max = vs_max
+
+        self.fs = fs
+        self.nperseg = nperseg
+        self.noverlap = noverlap
+        self.nfft = nfft
+
+    def __len__(self):
+        return len(self.sample_index)
+
+    def __getitem__(self, idx):
+        file_path, local_idx = self.sample_index[idx]
+
+        with h5py.File(file_path, "r") as f:
+            waveform_raw = f["data_after_utils"]["waveforms_r30"][local_idx]
+            vs_raw = f["data_after_utils"]["vs"][local_idx]
+
+        waveform = sanitize_waveform_shape(
+            waveform_raw,
+            expected_receivers=24,
+            expected_time=self.expected_time,
+        )
+
+        x_time_fft, waveform_dc = make_time_fft_input(
+            waveform,
+            expected_time=self.expected_time,
+            normalize=True,
+        )
+
+        x_spec = make_spectrogram_input(
+            waveform_dc,
+            fs=self.fs,
+            nperseg=self.nperseg,
+            noverlap=self.noverlap,
+            nfft=self.nfft,
+            remove_receivers=True,
+            normalize=True,
+        )
+
+        y = preprocess_vs(vs_raw)
+
+        if self.vs_min is not None and self.vs_max is not None:
+            y = (y - self.vs_min) / (self.vs_max - self.vs_min + 1e-12)
+
+        x_time_fft = torch.from_numpy(x_time_fft).float()
+        x_spec = torch.from_numpy(x_spec).float()
+        y = torch.from_numpy(y).float()
+
+        return x_time_fft, x_spec, y
+
+
+# ============================================================
+# New three-branch AI architecture
+# ============================================================
+
+class ScalingTorch(nn.Module):
+    def __init__(self, fft_scale):
+        super().__init__()
+        self.fft_scale = fft_scale
+
+    def forward(self, x):
+        return self.fft_scale * x
+
+
+class VantasselSpectrogramCNN(nn.Module):
+    def __init__(self):
+        super().__init__()
+
+        self.name = "VantasselAndBhochhibhoya2025_Time_FFT_Spectrogram"
+
+        self.input_shape = (2, 24, 500)
+        self.output_shape = (20, 50)
+
+        self.rfft_n = [1, 251]
+        self.fft_scale = 1000
+
+        self.coeff = 2
+
+        c32 = 32 * self.coeff
+        c64 = 64 * self.coeff
+        c128 = 128 * self.coeff
+
+        self.scale_fft = ScalingTorch(self.fft_scale)
+
+        # --------------------------------------------------------
+        # Branch 1: time-domain waveform
+        # Input after slicing: (batch, 1, 22, 250)
+        # --------------------------------------------------------
+
+        self.time_branch = nn.Sequential(
+            nn.Conv2d(1, c32, kernel_size=(1, 3)),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=(1, 3)),
+
+            nn.Conv2d(c32, c64, kernel_size=(1, 3)),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=(1, 3)),
+
+            nn.Conv2d(c64, c128, kernel_size=(1, 3)),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=(3, 3)),
+        )
+
+        # --------------------------------------------------------
+        # Branch 2: FFT amplitude
+        # Input after slicing: (batch, 1, 22, 250)
+        # --------------------------------------------------------
+
+        self.fft_branch = nn.Sequential(
+            nn.Conv2d(1, c32, kernel_size=(1, 3)),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=(1, 3)),
+
+            nn.Conv2d(c32, c64, kernel_size=(1, 3)),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=(1, 3)),
+
+            nn.Conv2d(c64, c128, kernel_size=(1, 3)),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=(3, 3)),
+        )
+
+        # --------------------------------------------------------
+        # Original merged time + FFT trunk
+        # This preserves the idea of merging the two original branches.
+        # --------------------------------------------------------
+
+        self.time_fft_merge_trunk = nn.Sequential(
+            nn.Conv2d(c128 * 2, 512 * self.coeff, kernel_size=(1, 3)),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=(2, 2)),
+
+            nn.Conv2d(512 * self.coeff, 1024 * self.coeff, kernel_size=(3, 3)),
+            nn.ReLU(),
+
+            nn.AdaptiveAvgPool2d((1, 1)),
+            nn.Flatten(),
+        )
+
+        # --------------------------------------------------------
+        # Branch 3: spectrogram branch
+        # Input: (batch, 22, F, T)
+        # 22 receiver spectrograms are treated as CNN channels.
+        # --------------------------------------------------------
+
+        self.spec_branch = nn.Sequential(
+            nn.Conv2d(22, c32, kernel_size=3, padding=1),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=2),
+
+            nn.Conv2d(c32, c64, kernel_size=3, padding=1),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=2),
+
+            nn.Conv2d(c64, c128, kernel_size=3, padding=1),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=2),
+
+            nn.Conv2d(c128, 256, kernel_size=3, padding=1),
+            nn.ReLU(),
+
+            nn.AdaptiveAvgPool2d((1, 1)),
+            nn.Flatten(),
+        )
+
+        # --------------------------------------------------------
+        # Final regression head
+        # Time+FFT trunk output = 2048
+        # Spectrogram branch output = 256
+        # Total = 2304
+        # --------------------------------------------------------
+
+        self.head = nn.Sequential(
+            nn.Linear(1024 * self.coeff + 256, 1000),
+            nn.ReLU(),
+            nn.Linear(1000, self.output_shape[0] * self.output_shape[1]),
+        )
+
+    def forward(self, x_time_fft, x_spec):
+        """
+        x_time_fft:
+            shape = (batch, 2, 24, 500)
+
+        x_spec:
+            shape = (batch, 22, F, T)
+
+        output:
+            shape = (batch, 20, 50)
+        """
+
+        assert x_time_fft.ndim == 4, f"Expected 4D x_time_fft, got {x_time_fft.shape}"
+        assert x_time_fft.shape[1:] == self.input_shape, (
+            f"Expected x_time_fft shape (batch, {self.input_shape}), got {x_time_fft.shape}"
+        )
+
+        assert x_spec.ndim == 4, f"Expected 4D x_spec, got {x_spec.shape}"
+        assert x_spec.shape[1] == 22, (
+            f"Expected x_spec to have 22 receiver channels, got {x_spec.shape}"
+        )
+
+        # Remove receivers 11 and 12 from time/FFT input.
+        x_keep = torch.cat(
+            [x_time_fft[:, :, :11, :], x_time_fft[:, :, 13:, :]],
+            dim=2,
+        )
+
+        # Time branch
+        input_time = x_keep[:, 0:1, :, ::2]
+
+        # FFT branch
+        input_fft = x_keep[:, 1:2, :, self.rfft_n[0]: self.rfft_n[1]]
+        input_fft = self.scale_fft(input_fft)
+
+        z_time = self.time_branch(input_time)
+        z_fft = self.fft_branch(input_fft)
+
+        z_time_fft = torch.cat([z_time, z_fft], dim=1)
+        z_time_fft = self.time_fft_merge_trunk(z_time_fft)
+
+        z_spec = self.spec_branch(x_spec)
+
+        z = torch.cat([z_time_fft, z_spec], dim=1)
+
+        out = self.head(z)
+        out = out.view(-1, self.output_shape[0], self.output_shape[1])
+
+        return out
+
+
+# ============================================================
+# Training and evaluation
+# ============================================================
+
+def train_one_epoch(model, loader, optimizer, criterion, device, use_amp=False):
+    model.train()
+
+    total_loss = 0.0
+    total_mae = 0.0
+    total_samples = 0
+
+    scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+
+    for x_time_fft, x_spec, y in loader:
+        x_time_fft = x_time_fft.to(device, non_blocking=True)
+        x_spec = x_spec.to(device, non_blocking=True)
+        y = y.to(device, non_blocking=True)
+
+        optimizer.zero_grad(set_to_none=True)
+
+        with torch.cuda.amp.autocast(enabled=use_amp):
+            pred = model(x_time_fft, x_spec)
+            loss = criterion(pred, y)
+
+        scaler.scale(loss).backward()
+        scaler.step(optimizer)
+        scaler.update()
+
+        batch_size = y.shape[0]
+        total_loss += loss.item() * batch_size
+        total_mae += torch.mean(torch.abs(pred.detach() - y)).item() * batch_size
+        total_samples += batch_size
+
+    return {
+        "loss": total_loss / total_samples,
+        "mae": total_mae / total_samples,
+    }
+
+
+@torch.no_grad()
+def evaluate(model, loader, criterion, device):
+    model.eval()
+
+    total_loss = 0.0
+    total_mae = 0.0
+    total_samples = 0
+
+    for x_time_fft, x_spec, y in loader:
+        x_time_fft = x_time_fft.to(device, non_blocking=True)
+        x_spec = x_spec.to(device, non_blocking=True)
+        y = y.to(device, non_blocking=True)
+
+        pred = model(x_time_fft, x_spec)
+        loss = criterion(pred, y)
+
+        batch_size = y.shape[0]
+        total_loss += loss.item() * batch_size
+        total_mae += torch.mean(torch.abs(pred - y)).item() * batch_size
+        total_samples += batch_size
+
+    return {
+        "loss": total_loss / total_samples,
+        "mae": total_mae / total_samples,
+    }
+
+
+@torch.no_grad()
+def save_test_examples(model, loader, device, output_dir, max_batches=2):
+    model.eval()
+
+    x_time_fft_list = []
+    x_spec_list = []
+    y_true_list = []
+    y_pred_list = []
+
+    for batch_id, (x_time_fft, x_spec, y) in enumerate(loader):
+        if batch_id >= max_batches:
+            break
+
+        x_time_fft_gpu = x_time_fft.to(device)
+        x_spec_gpu = x_spec.to(device)
+
+        pred = model(x_time_fft_gpu, x_spec_gpu)
+
+        x_time_fft_list.append(x_time_fft.numpy())
+        x_spec_list.append(x_spec.numpy())
+        y_true_list.append(y.numpy())
+        y_pred_list.append(pred.cpu().numpy())
+
+    np.savez_compressed(
+        os.path.join(output_dir, "test_example_predictions_spectrogram_model.npz"),
+        x_time_fft=np.concatenate(x_time_fft_list, axis=0),
+        x_spec=np.concatenate(x_spec_list, axis=0),
+        y_true=np.concatenate(y_true_list, axis=0),
+        y_pred=np.concatenate(y_pred_list, axis=0),
+    )
+
+
+# ============================================================
+# Main
+# ============================================================
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--train_dir",
+        type=str,
+        default="/projects/genfwiml/models_with_waveforms/training",
+    )
+    parser.add_argument(
+        "--val_dir",
+        type=str,
+        default="/projects/genfwiml/models_with_waveforms/validation",
+    )
+    parser.add_argument(
+        "--test_dir",
+        type=str,
+        default="/projects/genfwiml/models_with_waveforms/testing",
+    )
+    parser.add_argument(
+        "--output_dir",
+        type=str,
+        default="./vantassel_fwi_spectrogram_output",
+    )
+
+    parser.add_argument("--epochs", type=int, default=100)
+    parser.add_argument("--batch_size", type=int, default=16)
+    parser.add_argument("--lr", type=float, default=1e-4)
+    parser.add_argument("--weight_decay", type=float, default=1e-6)
+    parser.add_argument("--num_workers", type=int, default=4)
+    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--expected_time", type=int, default=500)
+
+    parser.add_argument("--fs", type=float, default=1000.0)
+    parser.add_argument("--nperseg", type=int, default=64)
+    parser.add_argument("--noverlap", type=int, default=56)
+    parser.add_argument("--nfft", type=int, default=128)
+
+    parser.add_argument("--amp", action="store_true")
+    parser.add_argument("--early_stop_patience", type=int, default=20)
+
+    args = parser.parse_args()
+
+    set_seed(args.seed)
+
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    print("============================================================")
+    print("THREE-BRANCH FWI TRAINING START")
+    print("============================================================")
+    print(f"Device: {device}")
+    print(f"Train dir: {args.train_dir}")
+    print(f"Val dir  : {args.val_dir}")
+    print(f"Test dir : {args.test_dir}")
+    print(f"Output   : {args.output_dir}")
+    print("============================================================")
+
+    train_files = discover_hdf5_files(args.train_dir)
+    val_files = discover_hdf5_files(args.val_dir)
+    test_files = discover_hdf5_files(args.test_dir)
+
+    print(f"Number of train files: {len(train_files)}")
+    print(f"Number of val files  : {len(val_files)}")
+    print(f"Number of test files : {len(test_files)}")
+
+    vs_min, vs_max = compute_train_vs_min_max(train_files)
+
+    config = vars(args)
+    config.update(
+        {
+            "device": str(device),
+            "train_files": train_files,
+            "val_files": val_files,
+            "test_files": test_files,
+            "vs_min": vs_min,
+            "vs_max": vs_max,
+            "architecture": "time_fft_spectrogram_three_branch",
+            "time_fft_input_shape": [2, 24, 500],
+            "spectrogram_input_shape": "batch x 22 x frequency_bins x time_bins",
+            "output_shape": [20, 50],
+        }
+    )
+
+    with open(output_dir / "config.json", "w") as f:
+        json.dump(config, f, indent=2)
+
+    train_dataset = FWISpectrogramDataset(
+        files=train_files,
+        expected_time=args.expected_time,
+        vs_min=vs_min,
+        vs_max=vs_max,
+        fs=args.fs,
+        nperseg=args.nperseg,
+        noverlap=args.noverlap,
+        nfft=args.nfft,
+    )
+
+    val_dataset = FWISpectrogramDataset(
+        files=val_files,
+        expected_time=args.expected_time,
+        vs_min=vs_min,
+        vs_max=vs_max,
+        fs=args.fs,
+        nperseg=args.nperseg,
+        noverlap=args.noverlap,
+        nfft=args.nfft,
+    )
+
+    test_dataset = FWISpectrogramDataset(
+        files=test_files,
+        expected_time=args.expected_time,
+        vs_min=vs_min,
+        vs_max=vs_max,
+        fs=args.fs,
+        nperseg=args.nperseg,
+        noverlap=args.noverlap,
+        nfft=args.nfft,
+    )
+
+    print(f"Train samples: {len(train_dataset)}")
+    print(f"Val samples  : {len(val_dataset)}")
+    print(f"Test samples : {len(test_dataset)}")
+
+    # Test one sample to print shapes before training.
+    x_time_fft_0, x_spec_0, y_0 = train_dataset[0]
+    print("Example sample shapes:")
+    print(f"  x_time_fft: {tuple(x_time_fft_0.shape)}")
+    print(f"  x_spec    : {tuple(x_spec_0.shape)}")
+    print(f"  y         : {tuple(y_0.shape)}")
+
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=args.batch_size,
+        shuffle=True,
+        num_workers=args.num_workers,
+        pin_memory=torch.cuda.is_available(),
+        drop_last=False,
+    )
+
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=args.batch_size,
+        shuffle=False,
+        num_workers=args.num_workers,
+        pin_memory=torch.cuda.is_available(),
+        drop_last=False,
+    )
+
+    test_loader = DataLoader(
+        test_dataset,
+        batch_size=args.batch_size,
+        shuffle=False,
+        num_workers=args.num_workers,
+        pin_memory=torch.cuda.is_available(),
+        drop_last=False,
+    )
+
+    model = VantasselSpectrogramCNN().to(device)
+
+    criterion = nn.MSELoss()
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=args.lr,
+        weight_decay=args.weight_decay,
+    )
+
+    best_val_loss = math.inf
+    best_epoch = -1
+    patience_counter = 0
+
+    history_path = output_dir / "history.csv"
+
+    with open(history_path, "w") as f:
+        f.write("epoch,train_loss,train_mae,val_loss,val_mae,lr\n")
+
+    for epoch in range(1, args.epochs + 1):
+        train_metrics = train_one_epoch(
+            model=model,
+            loader=train_loader,
+            optimizer=optimizer,
+            criterion=criterion,
+            device=device,
+            use_amp=args.amp and torch.cuda.is_available(),
+        )
+
+        val_metrics = evaluate(
+            model=model,
+            loader=val_loader,
+            criterion=criterion,
+            device=device,
+        )
+
+        current_lr = optimizer.param_groups[0]["lr"]
+
+        print(
+            f"Epoch {epoch:03d}/{args.epochs} | "
+            f"train_loss={train_metrics['loss']:.6e} | "
+            f"train_mae={train_metrics['mae']:.6e} | "
+            f"val_loss={val_metrics['loss']:.6e} | "
+            f"val_mae={val_metrics['mae']:.6e} | "
+            f"lr={current_lr:.3e}"
+        )
+
+        with open(history_path, "a") as f:
+            f.write(
+                f"{epoch},"
+                f"{train_metrics['loss']},"
+                f"{train_metrics['mae']},"
+                f"{val_metrics['loss']},"
+                f"{val_metrics['mae']},"
+                f"{current_lr}\n"
+            )
+
+        torch.save(
+            {
+                "epoch": epoch,
+                "model_state_dict": model.state_dict(),
+                "optimizer_state_dict": optimizer.state_dict(),
+                "train_metrics": train_metrics,
+                "val_metrics": val_metrics,
+                "config": config,
+            },
+            output_dir / "last_model.pt",
+        )
+
+        if val_metrics["loss"] < best_val_loss:
+            best_val_loss = val_metrics["loss"]
+            best_epoch = epoch
+            patience_counter = 0
+
+            torch.save(
+                {
+                    "epoch": epoch,
+                    "model_state_dict": model.state_dict(),
+                    "optimizer_state_dict": optimizer.state_dict(),
+                    "train_metrics": train_metrics,
+                    "val_metrics": val_metrics,
+                    "config": config,
+                },
+                output_dir / "best_model.pt",
+            )
+
+            print(f"  New best model saved at epoch {epoch}")
+
+        else:
+            patience_counter += 1
+
+        if patience_counter >= args.early_stop_patience:
+            print(
+                f"Early stopping triggered. "
+                f"Best epoch: {best_epoch}, best val loss: {best_val_loss:.6e}"
+            )
+            break
+
+    print("============================================================")
+    print("Loading best model for testing")
+    print("============================================================")
+
+    checkpoint = torch.load(output_dir / "best_model.pt", map_location=device)
+    model.load_state_dict(checkpoint["model_state_dict"])
+
+    test_metrics = evaluate(
+        model=model,
+        loader=test_loader,
+        criterion=criterion,
+        device=device,
+    )
+
+    print("============================================================")
+    print("TEST RESULTS")
+    print("============================================================")
+    print(f"Test loss: {test_metrics['loss']:.6e}")
+    print(f"Test MAE : {test_metrics['mae']:.6e}")
+
+    with open(output_dir / "test_metrics.json", "w") as f:
+        json.dump(test_metrics, f, indent=2)
+
+    save_test_examples(
+        model=model,
+        loader=test_loader,
+        device=device,
+        output_dir=str(output_dir),
+        max_batches=2,
+    )
+
+    print("============================================================")
+    print("TRAINING COMPLETE")
+    print(f"Best epoch: {best_epoch}")
+    print(f"Best val loss: {best_val_loss:.6e}")
+    print(f"Outputs saved in: {output_dir}")
+    print("============================================================")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,25 @@
+{
+  "example_index": 0,
+  "time_model_shape": [
+    24,
+    500
+  ],
+  "fft_channel_shape_diagnostic_only": [
+    24,
+    250
+  ],
+  "spectrogram_2d_shape": [
+    24,
+    19,
+    12
+  ],
+  "spectrogram_receiver_shape": [
+    19,
+    12
+  ],
+  "target_shape": [
+    20,
+    50
+  ],
+  "note": "The 2022-core model uses the time branch and spectrogram branch. The FFT channel is plotted only as a diagnostic."
+}

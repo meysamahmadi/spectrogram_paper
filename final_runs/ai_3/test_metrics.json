@@ -1,0 +1,13 @@
+{
+  "mae_mps": 100.94453751373545,
+  "rmse_mps": 171.03103434690973,
+  "mape_percent": 25.966961007116062,
+  "bias_mps_pred_minus_true": -16.811535587503307,
+  "median_absolute_error_mps": 50.739593505859375,
+  "r2": 0.7625651875857311,
+  "pearson_r": 0.8747418089952442,
+  "loss_mae_mps": 100.94454207763673,
+  "num_test_samples": 10000,
+  "best_epoch": 40,
+  "best_val_mae_mps": 100.83493348388672
+}

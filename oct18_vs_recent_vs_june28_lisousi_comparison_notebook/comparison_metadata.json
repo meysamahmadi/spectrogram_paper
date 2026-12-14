@@ -1,0 +1,31 @@
+{
+  "oct_npz": "/projects/genfwiml/meysam/OCT_18_data/real_field_data_numpy/OCT18_7arrays_before_after_stacking_model_independent.npz",
+  "recent_npz": "/projects/genfwiml/meysam/drillfield_noisy_test_2026_08_19/real_field_data_numpy/drillfield_noisy_before_after_stacking_model_independent.npz",
+  "june28_lisousi_npy": "/projects/genfwiml/meysam/real_field_data_numpy/drillfield_June28_lisousi.npy",
+  "june28_is_already_stacked": true,
+  "june28_indices_compared": [
+    0
+  ],
+  "june28_reference_index_for_figures": 0,
+  "june28_reference_label_for_figures": "June28_stacked",
+  "out_dir": "/projects/genfwiml/meysam/oct18_vs_recent_vs_june28_lisousi_comparison_notebook",
+  "oct_group": "array_4",
+  "raw_key": "raw_waveforms_full",
+  "lisousi_key": "lisousi_waveforms_full",
+  "recent_groups": [
+    "walking",
+    "dragging_box_parallel",
+    "dragging_box_perpendicular",
+    "hammer_noise"
+  ],
+  "june28_mode": "array_4",
+  "fs_hz": 1000.0,
+  "expected_time_used": 500,
+  "variants": {
+    "raw": "raw_waveforms_full. Only OCT18 vs recent because June28 raw was not included.",
+    "lisousi": "Li/Sousi waveforms",
+    "model_processed": "Li/Sousi + DC correction + 20 ms taper + 20-50 Hz bandpass + max-abs normalization"
+  },
+  "stacked_metrics_csv": "/projects/genfwiml/meysam/oct18_vs_recent_vs_june28_lisousi_comparison_notebook/csv/stacked_oct_vs_recent_vs_june28_waveform_metrics.csv",
+  "unstacked_metrics_csv": "/projects/genfwiml/meysam/oct18_vs_recent_vs_june28_lisousi_comparison_notebook/csv/unstacked_mean_oct_vs_recent_waveform_metrics.csv"
+}

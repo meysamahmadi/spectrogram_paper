@@ -1,0 +1,16 @@
+{
+  "model_id": "ai_1",
+  "task": "robustness",
+  "real_case": "raw",
+  "source_path": "/projects/genfwiml/meysam/real_field_data_numpy/drillfield_June28_raw.npy",
+  "source_key": "npy_array",
+  "sample_index": 0,
+  "prediction_npz": "/projects/genfwiml/meysam/common_ai_prediction_outputs/robustness/ai_1/ai_1_robustness_raw_predictions.npz",
+  "mapd_csv": "/projects/genfwiml/meysam/common_ai_prediction_outputs/robustness/ai_1/ai_1_robustness_raw_mapd.csv",
+  "figure": "/projects/genfwiml/meysam/common_ai_prediction_outputs/robustness/ai_1/ai_1_robustness_raw.png",
+  "color_scale": {
+    "vmin": 0.0,
+    "vmax": 1000.0
+  },
+  "input_preprocessing": "ai_1 paper19_noaug: max-abs normalize excluding receivers 11 and 12; no DC/taper/filter; time and FFT channels are used by the model"
+}

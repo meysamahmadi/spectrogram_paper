@@ -1,0 +1,75 @@
+{
+  "summaries": [
+    {
+      "site": "cerec",
+      "input_npz": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/cerec/cerec_all6_predictions_all_dat_files.npz",
+      "output_dir": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles_site_ranges/cerec",
+      "figure_dir": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles_site_ranges/cerec/figures",
+      "index_csv": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles_site_ranges/cerec/cerec_site_range_replot_index.csv",
+      "n_samples_total": 9,
+      "n_samples_replotted": 9,
+      "model_ids": [
+        "ai_14",
+        "ai_1",
+        "ai_16",
+        "ai_21",
+        "ai_20",
+        "ai_19"
+      ],
+      "vmin": 100.0,
+      "vmax": 800.0
+    },
+    {
+      "site": "gregg",
+      "input_npz": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/gregg/gregg_all6_predictions_all_dat_files.npz",
+      "output_dir": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles_site_ranges/gregg",
+      "figure_dir": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles_site_ranges/gregg/figures",
+      "index_csv": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles_site_ranges/gregg/gregg_site_range_replot_index.csv",
+      "n_samples_total": 5,
+      "n_samples_replotted": 5,
+      "model_ids": [
+        "ai_14",
+        "ai_1",
+        "ai_16",
+        "ai_21",
+        "ai_20",
+        "ai_19"
+      ],
+      "vmin": 80.0,
+      "vmax": 600.0
+    },
+    {
+      "site": "osceola",
+      "input_npz": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles/osceola/osceola_all6_predictions_all_dat_files.npz",
+      "output_dir": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles_site_ranges/osceola",
+      "figure_dir": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles_site_ranges/osceola/figures",
+      "index_csv": "/projects/genfwiml/meysam/university_of_arkansas/all6_predictions_each_dat_from_processed_npz_with_profiles_site_ranges/osceola/osceola_site_range_replot_index.csv",
+      "n_samples_total": 1,
+      "n_samples_replotted": 1,
+      "model_ids": [
+        "ai_14",
+        "ai_1",
+        "ai_16",
+        "ai_21",
+        "ai_20",
+        "ai_19"
+      ],
+      "vmin": 100.0,
+      "vmax": 150.0
+    }
+  ],
+  "site_color_ranges": {
+    "gregg": [
+      80.0,
+      600.0
+    ],
+    "cerec": [
+      100.0,
+      800.0
+    ],
+    "osceola": [
+      100.0,
+      150.0
+    ]
+  }
+}

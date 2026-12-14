@@ -1,0 +1,65 @@
+{
+  "baseline": {
+    "mae_mps": 105.30236449206471,
+    "rmse_mps": 176.40781413028836,
+    "mape_percent": 28.137263690168922,
+    "bias_mps_pred_minus_true": -11.759404664839982,
+    "median_absolute_error_mps": 54.292694091796875,
+    "r2": 0.7474018369728677,
+    "pearson_r": 0.8663226886449973,
+    "num_samples": 10000
+  },
+  "summary": [
+    {
+      "mode": "time",
+      "repeats": 5,
+      "mae_mps_mean": 370.9070001281065,
+      "mae_mps_std": 2.140564361810119,
+      "mape_percent_mean": 116.5379277446178,
+      "mape_percent_std": 1.0532824025347598,
+      "delta_mae_mps_mean": 265.6046356360418,
+      "delta_mae_mps_std": 2.140564361810119,
+      "delta_mape_percent_mean": 88.4006640544489,
+      "delta_mape_percent_std": 1.0532824025347598
+    },
+    {
+      "mode": "fft",
+      "repeats": 5,
+      "mae_mps_mean": 105.3023644920647,
+      "mae_mps_std": 1.5888218580782548e-14,
+      "mape_percent_mean": 28.137263690168925,
+      "mape_percent_std": 3.972054645195637e-15,
+      "delta_mae_mps_mean": 0.0,
+      "delta_mae_mps_std": 0.0,
+      "delta_mape_percent_mean": 0.0,
+      "delta_mape_percent_std": 0.0
+    },
+    {
+      "mode": "both",
+      "repeats": 5,
+      "mae_mps_mean": 370.9070001281065,
+      "mae_mps_std": 2.140564361810119,
+      "mape_percent_mean": 116.5379277446178,
+      "mape_percent_std": 1.0532824025347598,
+      "delta_mae_mps_mean": 265.6046356360418,
+      "delta_mae_mps_std": 2.140564361810119,
+      "delta_mape_percent_mean": 88.4006640544489,
+      "delta_mape_percent_std": 1.0532824025347598
+    }
+  ],
+  "checkpoint": "/projects/genfwiml/fwi_training_runs/vb2022_arch_preaug_same_data_20260709_151801/best_model.pt",
+  "run_dir": "/projects/genfwiml/fwi_training_runs/vb2022_arch_preaug_same_data_20260709_151801",
+  "test_dir": "/projects/genfwiml/models_with_waveforms/testing",
+  "preprocess_kwargs": {
+    "dc_correction": true,
+    "cosine_taper_ms": 20.0,
+    "filter_low": 20.0,
+    "filter_high": 50.0,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "fft_size_eq_time": false
+  },
+  "note": "This Vantassel 2022 model uses only channel 0=time. Channel 1=FFT is produced by the data pipeline but ignored by the model."
+}

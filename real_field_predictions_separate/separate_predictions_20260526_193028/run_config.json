@@ -1,0 +1,43 @@
+{
+  "raw_path": "/projects/genfwiml/meysam/real_field_data_numpy/drillfield_June28_raw.npy",
+  "lisousi_path": "/projects/genfwiml/meysam/real_field_data_numpy/drillfield_June28_lisousi.npy",
+  "two_branch_run_dir": "/projects/genfwiml/fwi_training_runs/vantassel_fwi_20260526_141255",
+  "spec_run_dir": "/projects/genfwiml/fwi_training_runs/vantassel_fwi_spectrogram_20260526_150553",
+  "vs_min": 30.0,
+  "vs_max": 2038.6859130859375,
+  "device": "cpu",
+  "raw_samples_shape": [
+    2,
+    24,
+    500
+  ],
+  "lisousi_samples_shape": [
+    2,
+    24,
+    500
+  ],
+  "raw_x_tf_shape": [
+    2,
+    2,
+    24,
+    500
+  ],
+  "raw_x_spec_shape": [
+    2,
+    22,
+    65,
+    55
+  ],
+  "lisousi_x_tf_shape": [
+    2,
+    2,
+    24,
+    500
+  ],
+  "lisousi_x_spec_shape": [
+    2,
+    22,
+    65,
+    55
+  ]
+}

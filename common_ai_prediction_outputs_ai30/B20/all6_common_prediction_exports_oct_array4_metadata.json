@@ -1,0 +1,432 @@
+{
+  "script": "run_all6_common_prediction_exports_oct_array4_ai30.py",
+  "device": "cpu",
+  "common_out_dir": "/projects/genfwiml/meysam/common_ai_prediction_outputs_ai30/B20",
+  "proposed_run": {
+    "id": "ai_30_B20",
+    "folder": "B20",
+    "run_dir": "vb2025_spec2d_B20_spec20_100_tilt_20261123_121251",
+    "time_bandpass_hz": [
+      20.0,
+      50.0
+    ],
+    "spec_freq_hz": [
+      20.0,
+      100.0
+    ],
+    "tilt": true
+  },
+  "model_order": [
+    "ai_14",
+    "ai_1",
+    "ai_16",
+    "ai_21",
+    "ai_20",
+    "ai_30_B20"
+  ],
+  "model_titles": {
+    "ai_14": "Vantassel 2022\nw/o preproc. and aug.",
+    "ai_1": "Vantassel 2025\nw/o preproc. and aug.",
+    "ai_16": "Proposed\nw/o preproc. and aug.",
+    "ai_21": "Vantassel 2022\nw/ preproc. and aug.",
+    "ai_20": "Vantassel 2025\nw/ preproc. and aug.",
+    "ai_30_B20": "Proposed B20 (20-50 Hz, tilt)\nw/ preproc. and aug."
+  },
+  "checkpoints": {
+    "ai_14": "/projects/genfwiml/meysam/final_runs/ai_14/best_model.pt",
+    "ai_1": "/projects/genfwiml/meysam/final_runs/ai_1/best_model.pt",
+    "ai_16": "/projects/genfwiml/meysam/final_runs/ai_16/best_model.pt",
+    "ai_21": "/projects/genfwiml/meysam/final_runs/ai_21/best_model.pt",
+    "ai_20": "/projects/genfwiml/meysam/final_runs/ai_20/best_model.pt",
+    "ai_30_B20": "/projects/genfwiml/fwi_training_runs/vb2025_spec2d_B20_spec20_100_tilt_20261123_121251/best_model.pt"
+  },
+  "time_bandpass_hz": {
+    "ai_21": [
+      20.0,
+      50.0
+    ],
+    "ai_20": [
+      20.0,
+      50.0
+    ],
+    "ai_30_B20": [
+      20.0,
+      50.0
+    ]
+  },
+  "line_source_correction": {
+    "applied": false,
+    "method": "direct_wave",
+    "source_time_s": "auto",
+    "phase_velocity_mps": 250.0,
+    "hybrid_offsets_m": [
+      4.0,
+      12.0
+    ],
+    "receiver_offsets_m": [
+      -23.0,
+      -21.0,
+      -19.0,
+      -17.0,
+      -15.0,
+      -13.0,
+      -11.0,
+      -9.0,
+      -7.0,
+      -5.0,
+      -3.0,
+      -1.0,
+      1.0,
+      3.0,
+      5.0,
+      7.0,
+      9.0,
+      11.0,
+      13.0,
+      15.0,
+      17.0,
+      19.0,
+      21.0,
+      23.0
+    ],
+    "reference": "Forbriger, Groos & Schaefer (2014), GJI 198, doi:10.1093/gji/ggu199"
+  },
+  "tasks": {
+    "robustness_oct_array4": {
+      "task": "robustness_oct_array4",
+      "output_npz": "/projects/genfwiml/meysam/common_ai_prediction_outputs_ai30/B20/robustness/oct_array4_all_models/all6_robustness_oct_array4_predictions.npz",
+      "output_csv": "/projects/genfwiml/meysam/common_ai_prediction_outputs_ai30/B20/robustness/oct_array4_all_models/all6_robustness_oct_array4_mapd.csv",
+      "oct_npz": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+      "oct_key_used": "prediction_waveforms_raw_full",
+      "oct_sample_index_used_for_array4": 3,
+      "data_meta": {
+        "path": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+        "requested_key": "",
+        "available_keys": [
+          "prediction_waveforms_raw_full",
+          "prediction_waveforms_raw_first500",
+          "prediction_profiles",
+          "prediction_headings",
+          "zero_pad_seconds"
+        ],
+        "source_key": "prediction_waveforms_raw_full",
+        "source_shape": [
+          7,
+          24,
+          1000
+        ],
+        "standardized_shape": [
+          7,
+          24,
+          500
+        ]
+      },
+      "hvsr_meta": {
+        "path": "/projects/genfwiml/meysam/array_4_depth_profile.csv",
+        "loaded": true,
+        "x_shift_applied_m": 5.0,
+        "x_col": "Distance_Along_Array_m",
+        "depth_col": "mHVSR_Depth_m",
+        "n_points": 50
+      },
+      "model_order": [
+        "ai_14",
+        "ai_1",
+        "ai_16",
+        "ai_21",
+        "ai_20",
+        "ai_30_B20"
+      ],
+      "model_titles": {
+        "ai_14": "Vantassel 2022\nw/o preproc. and aug.",
+        "ai_1": "Vantassel 2025\nw/o preproc. and aug.",
+        "ai_16": "Proposed\nw/o preproc. and aug.",
+        "ai_21": "Vantassel 2022\nw/ preproc. and aug.",
+        "ai_20": "Vantassel 2025\nw/ preproc. and aug.",
+        "ai_30_A20": "Proposed A20 (20-50 Hz)\nw/ preproc. and aug.",
+        "ai_30_B20": "Proposed B20 (20-50 Hz, tilt)\nw/ preproc. and aug.",
+        "ai_30_D20": "Proposed D20 (20-100 Hz)\nw/ preproc. and aug.",
+        "ai_30_E20": "Proposed E20 (20-100 Hz, tilt)\nw/ preproc. and aug."
+      },
+      "tests": [
+        {
+          "label": "Horizontal Flip",
+          "safe": "horizontal_flip",
+          "kind": "horizontal_flip",
+          "padding_ms": 0
+        },
+        {
+          "label": "Negate Waveforms",
+          "safe": "negate",
+          "kind": "negate",
+          "padding_ms": 0
+        },
+        {
+          "label": "Time-Domain Padding 0 ms",
+          "safe": "padding_0ms",
+          "kind": "padding",
+          "padding_ms": 0
+        },
+        {
+          "label": "Time-Domain Padding 15 ms",
+          "safe": "padding_15ms",
+          "kind": "padding",
+          "padding_ms": 15
+        },
+        {
+          "label": "Time-Domain Padding 30 ms",
+          "safe": "padding_30ms",
+          "kind": "padding",
+          "padding_ms": 30
+        }
+      ],
+      "prediction_shape": [
+        6,
+        5,
+        20,
+        50
+      ],
+      "note": "Robustness input is OCT Array 4, not drillfield_June28 raw/lisousi.",
+      "line_source_correction": {
+        "applied": false,
+        "method": "direct_wave",
+        "source_time_s": "auto",
+        "phase_velocity_mps": 250.0,
+        "hybrid_offsets_m": [
+          4.0,
+          12.0
+        ],
+        "receiver_offsets_m": [
+          -23.0,
+          -21.0,
+          -19.0,
+          -17.0,
+          -15.0,
+          -13.0,
+          -11.0,
+          -9.0,
+          -7.0,
+          -5.0,
+          -3.0,
+          -1.0,
+          1.0,
+          3.0,
+          5.0,
+          7.0,
+          9.0,
+          11.0,
+          13.0,
+          15.0,
+          17.0,
+          19.0,
+          21.0,
+          23.0
+        ],
+        "reference": "Forbriger, Groos & Schaefer (2014), GJI 198, doi:10.1093/gji/ggu199"
+      }
+    },
+    "seven_arrays": {
+      "task": "seven_arrays",
+      "output_npz": "/projects/genfwiml/meysam/common_ai_prediction_outputs_ai30/B20/seven_arrays/all_models/all6_seven_arrays_predictions.npz",
+      "oct_npz": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+      "oct_key_used": "prediction_waveforms_raw_full",
+      "data_meta": {
+        "path": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+        "requested_key": "",
+        "available_keys": [
+          "prediction_waveforms_raw_full",
+          "prediction_waveforms_raw_first500",
+          "prediction_profiles",
+          "prediction_headings",
+          "zero_pad_seconds"
+        ],
+        "source_key": "prediction_waveforms_raw_full",
+        "source_shape": [
+          7,
+          24,
+          1000
+        ],
+        "standardized_shape": [
+          7,
+          24,
+          500
+        ]
+      },
+      "prediction_shape": [
+        6,
+        7,
+        20,
+        50
+      ],
+      "model_order": [
+        "ai_14",
+        "ai_1",
+        "ai_16",
+        "ai_21",
+        "ai_20",
+        "ai_30_B20"
+      ],
+      "line_source_correction": {
+        "applied": false,
+        "method": "direct_wave",
+        "source_time_s": "auto",
+        "phase_velocity_mps": 250.0,
+        "hybrid_offsets_m": [
+          4.0,
+          12.0
+        ],
+        "receiver_offsets_m": [
+          -23.0,
+          -21.0,
+          -19.0,
+          -17.0,
+          -15.0,
+          -13.0,
+          -11.0,
+          -9.0,
+          -7.0,
+          -5.0,
+          -3.0,
+          -1.0,
+          1.0,
+          3.0,
+          5.0,
+          7.0,
+          9.0,
+          11.0,
+          13.0,
+          15.0,
+          17.0,
+          19.0,
+          21.0,
+          23.0
+        ],
+        "reference": "Forbriger, Groos & Schaefer (2014), GJI 198, doi:10.1093/gji/ggu199"
+      }
+    },
+    "five_shots_vs_stacked": {
+      "task": "five_shots_vs_stacked",
+      "output_npz": "/projects/genfwiml/meysam/common_ai_prediction_outputs_ai30/B20/five_shots_vs_stacked/all_models/all6_five_shots_plus_stacked_predictions.npz",
+      "unstacked_npz": "/projects/genfwiml/meysam/real_field_data_numpy/OCT18_A4_16_to_20_unstacked_prediction_waveforms.npz",
+      "unstacked_key_used": "prediction_waveforms",
+      "unstacked_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stacked_npz": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+      "stacked_key_used": "prediction_waveforms_raw_full",
+      "stacked_index": 3,
+      "unstacked_meta": {
+        "path": "/projects/genfwiml/meysam/real_field_data_numpy/OCT18_A4_16_to_20_unstacked_prediction_waveforms.npz",
+        "requested_key": "",
+        "available_keys": [
+          "raw_waveforms_unstacked_full",
+          "raw_waveforms_unstacked_first500",
+          "lisousi_waveforms_unstacked_full",
+          "lisousi_waveforms_unstacked_first500",
+          "prediction_waveforms",
+          "prediction_waveforms_first500",
+          "prediction_profiles",
+          "prediction_headings",
+          "file_ids",
+          "array_id"
+        ],
+        "source_key": "prediction_waveforms",
+        "source_shape": [
+          5,
+          24,
+          1000
+        ],
+        "standardized_shape": [
+          5,
+          24,
+          500
+        ]
+      },
+      "stacked_meta": {
+        "path": "/projects/genfwiml/meysam/real_field_data_numpy/real_prediction_waveforms_model_independent.npz",
+        "requested_key": "",
+        "available_keys": [
+          "prediction_waveforms_raw_full",
+          "prediction_waveforms_raw_first500",
+          "prediction_profiles",
+          "prediction_headings",
+          "zero_pad_seconds"
+        ],
+        "source_key": "prediction_waveforms_raw_full",
+        "source_shape": [
+          7,
+          24,
+          1000
+        ],
+        "standardized_shape": [
+          7,
+          24,
+          500
+        ]
+      },
+      "hvsr_meta": {
+        "path": "/projects/genfwiml/meysam/array_4_depth_profile.csv",
+        "loaded": true,
+        "x_shift_applied_m": 5.0,
+        "x_col": "Distance_Along_Array_m",
+        "depth_col": "mHVSR_Depth_m",
+        "n_points": 50
+      },
+      "prediction_shape": [
+        6,
+        6,
+        20,
+        50
+      ],
+      "model_order": [
+        "ai_14",
+        "ai_1",
+        "ai_16",
+        "ai_21",
+        "ai_20",
+        "ai_30_B20"
+      ],
+      "line_source_correction": {
+        "applied": false,
+        "method": "direct_wave",
+        "source_time_s": "auto",
+        "phase_velocity_mps": 250.0,
+        "hybrid_offsets_m": [
+          4.0,
+          12.0
+        ],
+        "receiver_offsets_m": [
+          -23.0,
+          -21.0,
+          -19.0,
+          -17.0,
+          -15.0,
+          -13.0,
+          -11.0,
+          -9.0,
+          -7.0,
+          -5.0,
+          -3.0,
+          -1.0,
+          1.0,
+          3.0,
+          5.0,
+          7.0,
+          9.0,
+          11.0,
+          13.0,
+          15.0,
+          17.0,
+          19.0,
+          21.0,
+          23.0
+        ],
+        "reference": "Forbriger, Groos & Schaefer (2014), GJI 198, doi:10.1093/gji/ggu199"
+      }
+    }
+  }
+}

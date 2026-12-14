@@ -1,0 +1,1 @@
+ai_12: AI model only with time and frequency.

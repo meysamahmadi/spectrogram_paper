@@ -1,0 +1,71 @@
+{
+  "run_dir": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732",
+  "checkpoint": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732/best_model.pt",
+  "checkpoint_epoch": 23,
+  "output_dir": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732/real_field_predictions_from_best",
+  "preprocessing": {
+    "expected_time": 500,
+    "fs": 1000.0,
+    "pad_time_ms": 20.0,
+    "normalize_x": true,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "fft_size_eq_time": false,
+    "dc_correction": false,
+    "taper": false,
+    "filter": null,
+    "norm_vs": false
+  },
+  "files": [
+    {
+      "file": "/projects/genfwiml/meysam/real_field_data_numpy/drillfield_June28_lisousi.npy",
+      "input_raw_shape": [
+        24,
+        1000
+      ],
+      "num_samples": 1,
+      "waveforms_used_shape": [
+        1,
+        24,
+        500
+      ],
+      "predictions_shape": [
+        1,
+        20,
+        50
+      ],
+      "prediction_min_mps": 143.1559295654297,
+      "prediction_max_mps": 1085.2763671875,
+      "prediction_mean_mps": 826.7711181640625,
+      "prediction_std_mps": 198.2565460205078,
+      "output_dir": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732/real_field_predictions_from_best/drillfield_June28_lisousi",
+      "status": "ok"
+    },
+    {
+      "file": "/projects/genfwiml/meysam/real_field_data_numpy/drillfield_June28_raw.npy",
+      "input_raw_shape": [
+        24,
+        1000
+      ],
+      "num_samples": 1,
+      "waveforms_used_shape": [
+        1,
+        24,
+        500
+      ],
+      "predictions_shape": [
+        1,
+        20,
+        50
+      ],
+      "prediction_min_mps": -20.22541618347168,
+      "prediction_max_mps": 992.31689453125,
+      "prediction_mean_mps": 876.750732421875,
+      "prediction_std_mps": 126.99964141845703,
+      "output_dir": "/projects/genfwiml/fwi_training_runs/vb2025_proposed_noaug_paper19_20260612_112732/real_field_predictions_from_best/drillfield_June28_raw",
+      "status": "ok"
+    }
+  ]
+}

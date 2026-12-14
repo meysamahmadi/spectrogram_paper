@@ -1,0 +1,68 @@
+{
+  "model": "ai_20",
+  "architecture": "VB2025 proposed time+FFT CNN with robust preprocessing + PSD/SNR colored-noise training",
+  "job_dir": "/projects/genfwiml/meysam/final_runs/ai_20",
+  "train_script": "/projects/genfwiml/meysam/ai_20/train_vantassel_paper24_preaug_psd_snr_noise.py",
+  "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_20/best_model.pt",
+  "output_dir": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation",
+  "test_preprocessing": {
+    "dc_correction": true,
+    "cosine_taper_ms": 20.0,
+    "filter_low": 20.0,
+    "filter_high": 50.0,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "augmentation_used_during_test": false,
+    "original_white_jitter_training": false,
+    "psd_snr_colored_noise_training": true,
+    "psd_snr_noise_used_during_test": false
+  },
+  "datasets": [
+    {
+      "name": "clean",
+      "severity_multiplier": 0.0,
+      "test_dir": "/projects/genfwiml/models_with_waveforms/testing"
+    },
+    {
+      "name": "low",
+      "severity_multiplier": 0.5,
+      "test_dir": "/projects/genfwiml/models_with_waveforms_colored_noise_severity_tests/low/testing"
+    },
+    {
+      "name": "medium",
+      "severity_multiplier": 1.0,
+      "test_dir": "/projects/genfwiml/models_with_waveforms_colored_noise_severity_tests/medium/testing"
+    },
+    {
+      "name": "high",
+      "severity_multiplier": 2.0,
+      "test_dir": "/projects/genfwiml/models_with_waveforms_colored_noise_severity_tests/high/testing"
+    }
+  ],
+  "branch_permutation": {
+    "enabled": true,
+    "perm_repeats": 5,
+    "conditions": [
+      "baseline",
+      "permute_time",
+      "permute_fft",
+      "permute_both"
+    ],
+    "note": "AI-20 uses both time-domain and FFT-amplitude channels. permute_time and permute_fft measure branch importance."
+  },
+  "outputs": {
+    "metrics_by_dataset": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation/metrics_by_dataset.csv",
+    "sample_metrics_baseline": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation/sample_metrics_baseline.csv",
+    "layer_metrics_baseline": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation/layer_metrics_baseline.csv",
+    "layer_noise_degradation_vs_clean": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation/layer_noise_degradation_vs_clean.csv",
+    "branch_permutation_repeats": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation/branch_permutation_repeats.csv",
+    "branch_permutation_summary": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation/branch_permutation_summary.csv",
+    "branch_importance_delta_mape": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation/branch_importance_delta_mape.csv",
+    "noise_severity_mape_plot": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation/noise_severity_mape.png",
+    "layer_noise_interaction_plot": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation/layer_noise_interaction_mape.png",
+    "layer_noise_degradation_plot": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation/layer_noise_degradation_vs_clean.png",
+    "branch_permutation_plot": "/projects/genfwiml/meysam/final_runs/ai_20/noisy_test_evaluation/branch_permutation_delta_mape.png"
+  }
+}

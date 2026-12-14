@@ -1,0 +1,47 @@
+{
+  "model_id": "ai_16",
+  "checkpoint": "/projects/genfwiml/meysam/final_runs/ai_16/best_model.pt",
+  "common_out_dir": "/projects/genfwiml/meysam/common_ai_prediction_outputs",
+  "device": "cuda",
+  "vmin": 0.0,
+  "vmax": 1000.0,
+  "tasks": {
+    "robustness": true,
+    "seven_arrays": true,
+    "five_shots_vs_stacked": true
+  },
+  "preprocessing": {
+    "dc_correction": false,
+    "taper": false,
+    "bandpass_filter": null,
+    "normalize_x": true,
+    "norm_x_excl_receivers": [
+      11,
+      12
+    ],
+    "fft_option": "time_abs",
+    "model_uses_fft_channel": true,
+    "model_uses_spectrogram_branch": true,
+    "expected_model_input_shape": [
+      2,
+      24,
+      500
+    ],
+    "expected_spectrogram_input_shape": [
+      24,
+      19,
+      12
+    ],
+    "target_units": "m/s"
+  },
+  "spectrogram_settings": {
+    "fs": 1000.0,
+    "nperseg": 128,
+    "noverlap": 96,
+    "nfft": 128,
+    "freq_min": 5.0,
+    "freq_max": 150.0,
+    "log_scale": 50.0,
+    "normalize": true
+  }
+}

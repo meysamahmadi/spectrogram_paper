@@ -1,0 +1,28 @@
+{
+  "model_id": "ai_19",
+  "task": "robustness",
+  "real_case": "raw",
+  "source_path": "/projects/genfwiml/meysam/real_field_data_numpy/drillfield_June28_raw.npy",
+  "source_key": "npy_array",
+  "sample_index": 0,
+  "prediction_npz": "/projects/genfwiml/meysam/common_ai_prediction_outputs/robustness/ai_19/ai_19_robustness_raw_predictions.npz",
+  "mapd_csv": "/projects/genfwiml/meysam/common_ai_prediction_outputs/robustness/ai_19/ai_19_robustness_raw_mapd.csv",
+  "figure": "/projects/genfwiml/meysam/common_ai_prediction_outputs/robustness/ai_19/ai_19_robustness_raw.png",
+  "color_scale": {
+    "vmin": 0.0,
+    "vmax": 1000.0
+  },
+  "input_preprocessing": "ai_19 inference: time/FFT branch uses DC correction, 20 ms repo-style taper, 20-50 Hz Butterworth bandpass, max-abs normalization excluding receivers 11 and 12; spectrogram branch uses spec_source=preband (DC + taper + max-abs normalization, no 20-50 Hz bandpass)",
+  "spectrogram_settings": {
+    "fs": 1000.0,
+    "nperseg": 128,
+    "noverlap": 96,
+    "nfft": 128,
+    "freq_min": 5.0,
+    "freq_max": 150.0,
+    "log_scale": 50.0,
+    "normalize": true,
+    "n_freq": 19,
+    "n_frames": 12
+  }
+}
